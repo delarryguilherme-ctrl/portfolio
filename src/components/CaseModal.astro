@@ -1,0 +1,166 @@
+---
+// Modal do case: abre por cima da Home quando a capa ou o "Ver mais" têm data-case.
+// Cada case em src/data/cases.json é um deck do Figma embutido (embed) ou páginas de PDF
+// convertidas por scripts/pdf-pages.py (pages). Sem nenhum dos dois, o link abre o destino original.
+import '../styles/case-modal.css';
+import cases from '../data/cases.json';
+---
+<div class="cm" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title" data-native-scroll hidden data-cases={JSON.stringify(cases)}>
+  <div class="cm-bg" data-close></div>
+  <div class="cm-panel">
+    <div class="cm-top">
+      <button type="button" class="cm-btn cm-back" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Voltar
+      </button>
+      <span class="cm-title" id="cm-title"></span>
+      <button type="button" class="cm-btn cm-exp" aria-pressed="false" aria-label="Expandir">
+        <svg class="cm-i-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        <svg class="cm-i-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+      </button>
+    </div>
+    <div class="cm-body"></div>
+    <div class="cm-nav" hidden>
+      <button type="button" class="cm-btn cm-prev" aria-label="Página anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span class="cm-count" aria-live="polite"></span>
+      <button type="button" class="cm-btn cm-next" aria-label="Próxima página">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Case = { title: string; embed?: string; pages?: number; ratio?: number };
+  const root = document.getElementById('case-modal')!;
+  const cases: Record<string, Case> = JSON.parse(root.dataset.cases || '{}');
+  const body = root.querySelector<HTMLElement>('.cm-body')!;
+  const nav = root.querySelector<HTMLElement>('.cm-nav')!;
+  const count = root.querySelector<HTMLElement>('.cm-count')!;
+  const prev = root.querySelector<HTMLButtonElement>('.cm-prev')!;
+  const next = root.querySelector<HTMLButtonElement>('.cm-next')!;
+  const exp = root.querySelector<HTMLButtonElement>('.cm-exp')!;
+  const title = root.querySelector<HTMLElement>('.cm-title')!;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ready = (c?: Case) => !!c && (!!c.embed || (c.pages ?? 0) > 0);
+  let current: string | null = null, opener: HTMLElement | null = null, track: HTMLElement | null = null, page = 0, total = 0, pushed = false, closeT: ReturnType<typeof setTimeout> | undefined;
+
+  const setPage = (i: number, smooth = true) => {
+    if (!track) return;
+    page = Math.max(0, Math.min(total - 1, i));
+    track.scrollTo({ left: page * track.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    paint();
+  };
+  const paint = () => {
+    count.textContent = `${page + 1} / ${total}`;
+    prev.disabled = page === 0; next.disabled = page === total - 1;
+  };
+
+  function build(id: string, c: Case) {
+    body.textContent = ''; track = null;
+    if (c.embed) {
+      const f = document.createElement('iframe');
+      f.className = 'cm-frame'; f.src = c.embed; f.title = `Case ${c.title}`;
+      f.allow = 'fullscreen; autoplay'; f.allowFullscreen = true;
+      // o cursor do site não entra no iframe: some enquanto o mouse está lá dentro
+      f.addEventListener('mouseenter', () => document.documentElement.classList.add('cm-in-frame'));
+      f.addEventListener('mouseleave', () => document.documentElement.classList.remove('cm-in-frame'));
+      body.append(f); nav.hidden = true; return;
+    }
+    total = c.pages!; page = 0;
+    const t = document.createElement('div');
+    t.className = 'cm-track'; t.tabIndex = 0; t.setAttribute('aria-label', `Páginas do case ${c.title}`);
+    for (let i = 1; i <= total; i++) {
+      const n = String(i).padStart(2, '0'), pg = document.createElement('div');
+      pg.className = 'cm-pg';
+      const img = document.createElement('img');
+      img.src = `/cases/${id}/${n}-1920.webp`;
+      img.srcset = `/cases/${id}/${n}-960.webp 960w, /cases/${id}/${n}-1920.webp 1920w`;
+      img.sizes = '(max-width: 768px) 100vw, 90vw';
+      img.width = 1920; img.height = Math.round(1920 / (c.ratio || 16 / 9));
+      img.alt = `${c.title}, página ${i} de ${total}`;
+      img.loading = i <= 2 ? 'eager' : 'lazy'; img.decoding = 'async';
+      pg.append(img); t.append(pg);
+    }
+    // a página atual acompanha o arraste e o trackpad
+    let raf = 0;
+    t.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { page = Math.round(t.scrollLeft / t.clientWidth); paint(); }); }, { passive: true });
+    // roda do mouse na vertical passa uma página por gesto
+    let lock = 0;
+    t.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      const now = performance.now(); if (now < lock || Math.abs(e.deltaY) < 4) return;
+      lock = now + 450; setPage(page + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: false });
+    body.append(t); track = t; nav.hidden = false; paint();
+  }
+
+  function open(id: string, from: HTMLElement | null, push = true) {
+    const c = cases[id]; if (!ready(c)) return false;
+    clearTimeout(closeT);
+    if (current !== id) build(id, c);
+    current = id; opener = from; title.textContent = c.title;
+    root.hidden = false;
+    document.documentElement.classList.add('cm-open');
+    document.querySelectorAll('header.hd, main').forEach((el) => el.setAttribute('inert', ''));
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('on')));
+    root.querySelector<HTMLElement>('.cm-back')!.focus({ preventScroll: true });
+    if (push) { history.pushState({ cm: id }, '', `#case-${id}`); pushed = true; }
+    return true;
+  }
+  function hide() {
+    if (!current) return;
+    current = null;
+    root.classList.remove('on');
+    document.documentElement.classList.remove('cm-open', 'cm-in-frame');
+    document.querySelectorAll('header.hd, main').forEach((el) => el.removeAttribute('inert'));
+    closeT = setTimeout(() => { root.hidden = true; body.textContent = ''; track = null; }, reduce ? 200 : 280);
+    opener?.focus({ preventScroll: true });
+  }
+  // fechar volta no histórico, pra o botão Voltar do navegador e o do modal fazerem a mesma coisa
+  function close() {
+    if (pushed && history.state?.cm) { history.back(); return; }
+    hide(); history.replaceState(null, '', location.pathname + location.search);
+  }
+  window.addEventListener('popstate', () => {
+    const m = location.hash.match(/^#case-(\w+)$/);
+    if (m && cases[m[1]]) { pushed = false; open(m[1], null, false); } else { pushed = false; hide(); }
+  });
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.<HTMLElement>('[data-case]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (open(a.dataset.case!, a)) e.preventDefault();
+  });
+  root.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
+  prev.addEventListener('click', () => setPage(page - 1));
+  next.addEventListener('click', () => setPage(page + 1));
+  exp.addEventListener('click', () => {
+    const on = root.classList.toggle('full');
+    exp.setAttribute('aria-pressed', String(on)); exp.setAttribute('aria-label', on ? 'Reduzir' : 'Expandir');
+    if (track) setTimeout(() => setPage(page, false), 340);
+  });
+  window.addEventListener('resize', () => { if (track) setPage(page, false); });
+  document.addEventListener('keydown', (e) => {
+    if (!current) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      // foco preso no modal
+      const f = Array.from(root.querySelectorAll<HTMLElement>('button:not([disabled]):not([hidden]), [tabindex="0"], iframe')).filter((el) => el.offsetParent);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    if (!track) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); setPage(page + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); setPage(page - 1); }
+    if (e.key === 'Home') { e.preventDefault(); setPage(0); }
+    if (e.key === 'End') { e.preventDefault(); setPage(total - 1); }
+  });
+  // link direto pra um case (ex.: /#case-citymapper) abre o modal
+  const m0 = location.hash.match(/^#case-(\w+)$/);
+  if (m0 && cases[m0[1]]) { history.replaceState(null, '', location.pathname + location.search); history.pushState({ cm: m0[1] }, '', `#case-${m0[1]}`); pushed = true; open(m0[1], null, false); }
+</script>

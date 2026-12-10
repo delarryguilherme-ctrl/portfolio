@@ -8,6 +8,7 @@ import Paralelos from '../components/Paralelos.astro';
 import Depoimentos from '../components/Depoimentos.astro';
 import Footer from '../components/Footer.astro';
 import HomeFx from '../components/HomeFx.astro';
+import CaseModal from '../components/CaseModal.astro';
 ---
 <Base>
   <main style="width:100%;background:var(--c-white);display:flex;flex-direction:column;overflow-x:clip">
@@ -20,5 +21,6 @@ import HomeFx from '../components/HomeFx.astro';
     <div class="hx-gap" aria-hidden="true" style="width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;height:200px;border:1px solid var(--c-g10);border-top:0;border-bottom:0"></div>
     <Footer />
   </main>
+  <CaseModal />
   <HomeFx />
 </Base>
