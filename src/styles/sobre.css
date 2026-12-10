@@ -177,3 +177,8 @@ section{letter-spacing:-0.02em}
 /* painéis dos formatos (eram sc-if no canvas) */
 .so-panel{display:contents}
 .so-panel[hidden]{display:none !important}
+
+/* celular: sem polaroid; sem cards da linha do tempo (o nome abre o site); 'me formei' abre a imagem no toque */
+@media (max-width:768px){.so-left{display:none !important}.so-grid{display:block !important}.so-pc{display:none !important}}
+.so-hv.on .so-hc{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .2s cubic-bezier(0.23,1,0.32,1),transform .2s cubic-bezier(0.23,1,0.32,1),visibility 0s}
+.so-hv.on{text-decoration-color:var(--c-blue)}

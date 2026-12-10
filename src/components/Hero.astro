@@ -33,8 +33,10 @@ import '../styles/hero.css';
     hc.classList.toggle('on', on);
     pv.querySelector('a.pill')!.setAttribute('aria-expanded', String(on));
   });
-  const show = (k: string) => { clearTimeout(t); if (open === k) return; open = k; render(); };
-  const later = (k: string) => { clearTimeout(t); if (open === k) return; t = setTimeout(() => show(k), open ? 0 : 350); };
+  // celular (≤768): sem card, o botão vai direto pro destino
+  const phone = window.matchMedia('(max-width: 768px)');
+  const show = (k: string) => { if (phone.matches) return; clearTimeout(t); if (open === k) return; open = k; render(); };
+  const later = (k: string) => { if (phone.matches) return; clearTimeout(t); if (open === k) return; t = setTimeout(() => show(k), open ? 0 : 350); };
   const out = () => { clearTimeout(t); t = setTimeout(() => { if (mlEl && mlEl.contains(document.activeElement)) return; open = null; render(); }, 150); };
   pvs.forEach((pv) => {
     const k = pv.dataset.k!;
@@ -59,8 +61,11 @@ import '../styles/hero.css';
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const t0 = performance.now();
   let p = 0, target = 0, L: Float32Array | null = null, img: ImageData | null = null;
-  wrap.addEventListener('mouseenter', () => { target = 1; });
-  wrap.addEventListener('mouseleave', () => { target = 0; });
+  // no celular o efeito do retrato liga e desliga com toque
+  const tapPhone = window.matchMedia('(max-width: 768px)');
+  wrap.addEventListener('mouseenter', () => { if (!tapPhone.matches) target = 1; });
+  wrap.addEventListener('mouseleave', () => { if (!tapPhone.matches) target = 0; });
+  wrap.addEventListener('click', () => { if (tapPhone.matches) target = target ? 0 : 1; });
   const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   function dither(ctx: CanvasRenderingContext2D, now: number) {
     const px = 2, n = W / px | 0;

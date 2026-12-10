@@ -184,4 +184,21 @@ import '../styles/sobre.css';
   window.addEventListener('resize', place);
   if (reduce) draw(0);
   else { let last = 0, fr = 0; const loop = (now: number) => { if (now - last > 120) { last = now; fr = 1 - fr; draw(fr); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  // celular (≤768): 'me formei em Ciência da Computação' abre e fecha a imagem com toque
+  {
+    const phone = window.matchMedia('(max-width: 768px)');
+    const hv = document.querySelector<HTMLElement>('.so-hv');
+    if (hv) {
+      const hc = hv.querySelector<HTMLElement>('.so-hc');
+      hv.addEventListener('click', (e) => {
+        if (!phone.matches) return; e.stopPropagation();
+        // alinha o card à margem de 24px da tela, onde quer que a frase quebre
+        if (hc) { const f = hv.getClientRects()[0]; hc.style.left = (f ? 24 - f.left : 0) + 'px'; }
+        hv.classList.toggle('on');
+      });
+      phone.addEventListener('change', () => { if (hc) hc.style.left = ''; hv.classList.remove('on'); });
+      document.addEventListener('click', () => hv.classList.remove('on'));
+      window.addEventListener('scroll', () => hv.classList.remove('on'), { passive: true });
+    }
+  }
 </script>

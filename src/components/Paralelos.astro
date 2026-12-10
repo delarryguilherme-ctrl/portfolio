@@ -61,7 +61,9 @@ import '../styles/paralelos.css';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t: ReturnType<typeof setTimeout> | undefined, iv: ReturnType<typeof setInterval> | undefined, w = 300;
   const setW = (v: number) => { w = v; if (wg) wg.style.fontWeight = String(v); if (wb) wb.style.width = Math.round((v - 100) / 8) + '%'; };
+  const phone = window.matchMedia('(max-width: 768px)');
   const show = (i: number) => {
+    if (phone.matches) return; // celular: sem prévia, a linha abre o produto
     clearTimeout(t); clearInterval(iv);
     items.forEach((it) => it.classList.toggle('on', Number(it.dataset.i) === i));
     if (i === 2 && !reduce) { setW(800); iv = setInterval(() => setW(w === 800 ? 300 : 800), 900); }

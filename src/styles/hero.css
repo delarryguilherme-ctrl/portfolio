@@ -86,3 +86,6 @@ a{color:var(--c-ink)}a:hover{color:var(--c-blue)}
 /* ponte: o mouse atravessa o vão entre botão e card sem fechar */
 .pv:has(.hc.on)::after{content:"";position:absolute;left:-24px;right:-24px;bottom:100%;height:20px;z-index:19}
 @media (max-width:480px){.hr-wrap{gap:24px !important}.hr-wrap>div,.hr-wrap>div>.hr-grid{display:contents !important}.hr-wrap>div:nth-child(2){display:contents !important}.hr-grid>:first-child{order:-2}.hr-wrap>div:first-child>.lbl{order:-1}.hr-h1{font-size:1.75rem !important;margin-bottom:0 !important}}
+
+/* celular: sem cards de hover, os botões vão direto pro destino */
+@media (max-width:768px){.hc{display:none !important}.pv:has(.hc.on)::after{display:none}}

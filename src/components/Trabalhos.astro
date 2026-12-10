@@ -65,7 +65,10 @@ import '../styles/trabalhos.css';
       on = true; v.classList.add('on');
     };
     const stop = () => { on = false; v.classList.remove('on'); setTimeout(() => { if (!on) v.pause(); }, 400); };
-    row.addEventListener('mouseenter', play); row.addEventListener('focusin', play);
-    row.addEventListener('mouseleave', stop); row.addEventListener('focusout', (e) => { if (!row.contains(e.relatedTarget as Node)) stop(); });
+    // celular (≤768): o vídeo toca sozinho quando a capa está na tela
+    const phone = window.matchMedia('(max-width: 768px)');
+    new IntersectionObserver(([e]) => { if (!phone.matches) return; if (e.isIntersecting) play(); else if (on) stop(); }, { threshold: 0.6 }).observe(v.parentElement!);
+    row.addEventListener('mouseenter', () => { if (!phone.matches) play(); }); row.addEventListener('focusin', () => { if (!phone.matches) play(); });
+    row.addEventListener('mouseleave', () => { if (!phone.matches) stop(); }); row.addEventListener('focusout', (e) => { if (!row.contains(e.relatedTarget as Node)) stop(); });
   });
 </script>
