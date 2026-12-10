@@ -2,7 +2,12 @@
 :root{--c-ink:#0B0D14;--c-g50:#636878;--c-g20:#CDD0DA;--c-g10:#E6E8EE;--c-white:#FFFFFF;--c-blue:#263CDD;--c-ok:#22C55E}
 
 /* escala de fonte e ícones: desktop / 1024 / 768 / 390 */
-:root{--fs-h1:3.5rem;--fs-h2:2.75rem;--fs-h3:2rem;--fs-l:1.5rem;--fs-m:1.125rem;--fs-s:1rem;--ic:20px}
+:root{--ls-h1:-0.03em;--ls-t:-0.02em;--ls-l:-0.01em;--ls-m:-0.01em;--fs-ml:1.25rem;--fs-h1:3.5rem;--fs-h2:2.75rem;--fs-h3:2rem;--fs-l:1.5rem;--fs-m:1.125rem;--fs-s:1rem;--ic:20px}
 @media (max-width:1024px){:root{--fs-h1:3rem;--fs-h2:2.5rem;--fs-h3:1.75rem;--fs-l:1.25rem;--ic:16px}}
-@media (max-width:768px){:root{--fs-h1:2.5rem;--fs-h2:2rem;--fs-h3:1.5rem;--fs-l:1.125rem;--fs-m:1rem;--fs-s:0.875rem;--ic:14px}}
+@media (max-width:768px){:root{--fs-ml:1.125rem;--ls-m:0;--fs-h1:2.5rem;--fs-h2:2rem;--fs-h3:1.5rem;--fs-l:1.125rem;--fs-m:1rem;--fs-s:0.875rem;--ic:14px}}
 @media (max-width:390px){:root{--fs-h1:2rem;--fs-h2:1.75rem;--fs-h3:1.375rem}}
+
+/* espaçamento entre letras (regra dele): H1 -3%, outros títulos -2%, texto de 18px pra cima -1%, 16px ou menor normal.
+   Cada elemento define --ls pelo seu papel e o em é calculado no próprio tamanho de fonte. */
+*{letter-spacing:var(--ls,0)}
+.mk *,.tm *,.cv-page *{letter-spacing:inherit}
