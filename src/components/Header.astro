@@ -1,0 +1,73 @@
+---
+import '../styles/header.css';
+---
+<header class="hd" id="top" style="width:100%;background:#FFFFFF;border-bottom:1px solid #E6E8EE;font-family:'Inter Variable','Inter',system-ui,sans-serif">
+  <div class="hd-in" style="max-width:1440px;margin:0 auto;box-sizing:border-box;padding:32px 64px;display:flex;align-items:center;gap:8px">
+    <nav class="hd-nav" aria-label="Principal" style="flex:1 1 0;min-width:0;display:flex;align-items:center;gap:24px;font-size:var(--fs-m);font-weight:450;letter-spacing:-0.02em;line-height:1">
+      <a href="#trabalhos" class="al-rise hit"><span class="clip"><span data-t="Trabalhos">Trabalhos</span></span></a>
+      <a href="#sobre" class="al-rise hit"><span class="clip"><span data-t="Sobre">Sobre</span></span></a>
+      <a href="#contato" class="al-rise hit"><span class="clip"><span data-t="Contato">Contato</span></span></a>
+    </nav>
+    <a class="hd-sig" href="#top" aria-label="Guilherme Delarry, início" style="flex:none;display:block;line-height:0">
+      <svg class="sigA" width="168" height="67" viewBox="0 0 168 67" fill="none" aria-hidden="true" style="display:block;margin:-1.5px -2px;overflow:visible">
+        <path class="sig-gray" pathLength="1" d="M28.3458 21.3846C21.411 21.3846 42.8352 7.94912 37.7874 3.31403C26.8406 -6.73768 3.16033 27.9095 1.68713 35.6273C-1.27433 51.1419 31.9094 9.91594 30.0693 35.9832M30.0693 35.9832C29.6373 42.1027 18.033 73.2564 7.41726 63.6884C1.50351 58.3583 27.1113 39.0324 30.0693 35.9832ZM30.0693 35.9832C36.6957 29.1524 45.0399 21.3495 52.8445 15.733C59.538 10.9161 43.7632 30.2855 43.7632 38.3955M44.0844 14.4968C48.4903 1.99223 75.4969 6.37437 68.6567 24.2081M68.6567 24.2081C51.0397 70.1343 15.154 28.0057 68.6567 24.2081ZM68.6567 24.2081C75.8554 23.6971 89.1833 33.8491 104.96 34.6375C125.498 35.6637 145.397 31.0101 165.71 30.7771" stroke="#CDD0DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path class="sig-blue" pathLength="1" d="M28.3458 21.3846C21.411 21.3846 42.8352 7.94912 37.7874 3.31403C26.8406 -6.73768 3.16033 27.9095 1.68713 35.6273C-1.27433 51.1419 31.9094 9.91594 30.0693 35.9832M30.0693 35.9832C29.6373 42.1027 18.033 73.2564 7.41726 63.6884C1.50351 58.3583 27.1113 39.0324 30.0693 35.9832ZM30.0693 35.9832C36.6957 29.1524 45.0399 21.3495 52.8445 15.733C59.538 10.9161 43.7632 30.2855 43.7632 38.3955M44.0844 14.4968C48.4903 1.99223 75.4969 6.37437 68.6567 24.2081M68.6567 24.2081C51.0397 70.1343 15.154 28.0057 68.6567 24.2081ZM68.6567 24.2081C75.8554 23.6971 89.1833 33.8491 104.96 34.6375C125.498 35.6637 145.397 31.0101 165.71 30.7771" stroke="#263CDD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
+    <div class="hd-fl" style="flex:1 1 0;min-width:0;display:flex;justify-content:flex-end;align-items:center;gap:16px">
+      <span class="hd-flag" style="position:relative;display:inline-flex">
+        <button type="button" class="flag" data-tip aria-pressed="true" aria-label="Português">
+          <img src="/media/flag-br.png" alt="" width="34" height="24">
+        </button>
+        <span class="tip"><span class="hd-tt" role="tooltip"><span class="hd-tt-ar" aria-hidden="true"></span><span class="hd-tt-tx">Português</span></span></span>
+      </span>
+      <span class="hd-flag" style="position:relative;display:inline-flex">
+        <button type="button" class="flag off" data-tip aria-disabled="true" aria-label="English, ainda em construção">
+          <img src="/media/flag-us.png" alt="" width="34" height="24">
+        </button>
+        <span class="tip tip-r"><span class="hd-tt" role="tooltip"><span class="hd-tt-ar" aria-hidden="true"></span><span class="hd-tt-tx">English: ainda em construção</span></span></span>
+      </span>
+      <button type="button" class="hd-burger" aria-expanded="false" aria-controls="hd-menu" aria-label="Abrir menu"><span class="hd-bl"></span><span class="hd-bl"></span></button>
+    </div>
+  </div>
+  <nav id="hd-menu" class="hd-menu" aria-label="Menu">
+    <a class="hd-mi" href="#trabalhos" data-nav>Trabalhos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></a>
+    <a class="hd-mi" href="#sobre" data-nav>Sobre<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></a>
+    <a class="hd-mi" href="#contato" data-nav>Contato<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></a>
+    <div class="hd-lang"><span class="hd-ll">Idioma</span><div class="hd-lo"><button type="button" class="hd-lb on" aria-pressed="true"><img src="/media/flag-br.png" alt="" width="24" height="17">Português</button><button type="button" class="hd-lb off" aria-disabled="true"><img src="/media/flag-us.png" alt="" width="24" height="17">English<span class="hd-soon">· em construção</span></button></div></div>
+  </nav>
+</header>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.hd')!;
+  const burger = root.querySelector<HTMLButtonElement>('.hd-burger')!;
+  const menu = root.querySelector<HTMLElement>('#hd-menu')!;
+  let open = false;
+  const setMenu = (v: boolean) => {
+    open = v;
+    burger.classList.toggle('on', v); menu.classList.toggle('on', v);
+    burger.setAttribute('aria-expanded', String(v));
+    burger.setAttribute('aria-label', v ? 'Fechar menu' : 'Abrir menu');
+  };
+  burger.addEventListener('click', () => setMenu(!open));
+  // item do menu: fecha o menu e rola até a seção
+  menu.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = (a.getAttribute('href') || '').slice(1), el = id ? document.getElementById(id) : null;
+    setMenu(false);
+    if (!el) return;
+    e.preventDefault();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 30);
+  }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) setMenu(false); });
+  document.addEventListener('pointerdown', (e) => { const t = e.target as Node; if (open && t.isConnected && !root.contains(t)) setMenu(false); });
+  const mq = window.matchMedia('(max-width:768px)');
+  mq.addEventListener('change', () => { if (!mq.matches && open) setMenu(false); });
+  // tooltips das bandeiras
+  root.querySelectorAll<HTMLElement>('[data-tip]').forEach((b) => {
+    const tt = b.parentElement!.querySelector('.hd-tt')!;
+    const on = () => tt.classList.add('on'), off = () => tt.classList.remove('on');
+    b.addEventListener('mouseenter', on); b.addEventListener('focus', on);
+    b.addEventListener('mouseleave', off); b.addEventListener('blur', off);
+  });
+</script>

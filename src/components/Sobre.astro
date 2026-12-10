@@ -1,0 +1,187 @@
+---
+import '../styles/sobre.css';
+---
+<section id="sobre" style="width:100%;background:#FFFFFF;font-family:'Inter Variable','Inter',system-ui,sans-serif;color:#0B0D14">
+  <div class="so-wrap">
+    <div class="so-head">
+      <div style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;align-items:flex-start;gap:8px"><h2 class="so-trim" style="margin:0;font-size:var(--fs-h2);font-weight:550;line-height:1.3;letter-spacing:-0.02em">Sobre mim</h2></div><p class="so-trim" style="margin:0;font-size:var(--fs-l);font-weight:450;line-height:1.5;letter-spacing:-0.02em;color:#636878">Escolha como prefere me conhecer</p></div>
+      <div class="so-pick">
+      <div class="so-seg sv-hseg" role="tablist" aria-label="Formato do Sobre">
+        <button type="button" role="tab" class="so-opt on" aria-selected="true" data-f="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 6H3"/><path d="M21 12H3"/><path d="M15 18H3"/></svg><span class="sv-lbl">Padrão</span></button>
+        <button type="button" role="tab" class="so-opt" aria-selected="false" data-f="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="sv-lbl">Perguntas de entrevista</span></button>
+        <button type="button" role="tab" class="so-opt" aria-selected="false" data-f="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><path d="M15 10h3"/><path d="M15 14h3"/></svg><span class="sv-lbl">Quem, o quê, quando…</span></button>
+        <button type="button" role="tab" class="so-opt" aria-selected="false" data-f="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="sv-lbl">Linha do tempo</span></button>
+      </div></div>
+    </div>
+    <div class="so-grid">
+      <div class="so-left" style="grid-column:span 3;display:flex;flex-direction:column;gap:24px;position:sticky;top:24px">
+        <div class="sv-pol">
+          <img class="sv-pimg" src="/media/formatura.jpg" alt="Guilherme Delarry de beca, erguendo o diploma, com o Pão de Açúcar ao fundo" width="240" height="320">
+          <div class="sv-pcap"><span style="display:flex;flex-direction:column"><span style="font-size:var(--fs-l);font-weight:550;line-height:1.3">Guilherme Delarry</span><span class="so-t">Product Designer Jr.</span></span></div>
+        </div>
+      </div>
+      <div class="so-right" style="grid-column:span 9;display:flex;flex-direction:column;gap:96px">
+        <div class="so-fade " role="tabpanel" style="display:flex;flex-direction:column;gap:32px">
+        <div class="so-panel" data-panel="0">
+          <p class="so-lead">Sou apaixonado por design desde o berço. A primeira coisa que fiz quando ganhei um computador foi abrir o Paint e, com 10 anos, criei um canal no YouTube pra fazer vinhetas 3D animadas pra outros canais. A carreira veio como consequência: <span class="so-hv" tabindex="0">me formei em Ciência da Computação na UERJ<span class="so-hc" aria-hidden="true"><img src="/media/primeiras-telas.png" alt="" width="880" height="433"><span class="so-hcc">Primeiras telas de interface que desenhei, numa matéria da UERJ em 2022.</span></span></span>, passei pela Controladoria Geral do Estado do RJ e hoje desenho produtos na Itera.</p>
+          <div class="so-trio">
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="so-k">O que sou</span><p class="so-t" style="color:#0B0D14">Product Designer que entende como o sistema funciona antes de desenhar a tela. Transformo problema técnico em interface simples, com cada decisão documentada.</p></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="so-k">O que gosto</span><p class="so-t" style="color:#0B0D14">Ambientes colaborativos e desafiadores, com troca constante entre design, produto e engenharia, e produtos que impactam muitas pessoas no dia a dia.</p></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="so-k">O que me motiva</span><p class="so-t" style="color:#0B0D14">Entregar com excelência e melhorar um pouco a cada dia. Depois, ver o trabalho continuar sem mim, como o padrão de relatório que a CGE-RJ segue usando.</p></div>
+          </div>
+        </div>
+        <div class="so-panel" data-panel="1" hidden>
+          <div class="so-cards" data-tilt>
+            <button type="button" class="so-card " aria-pressed="false" data-flip="0"><span class="so-tilt"><span class="so-in"><span class="so-face so-front"><span class="so-num">01</span><span class="so-cq">Por que design e não Computação?</span><span class="so-hint">Toque pra ver a resposta</span></span><span class="so-face so-back"><span class="so-num">01</span><span class="so-ca">Na faculdade eu era quem cuidava da parte visual dos projetos. Percebi que o que mais me interessava não era só fazer funcionar, era fazer alguém conseguir usar sem pedir ajuda.</span><span></span></span></span></span></button>
+            <button type="button" class="so-card " aria-pressed="false" data-flip="1"><span class="so-tilt"><span class="so-in"><span class="so-face so-front"><span class="so-num">02</span><span class="so-cq">O que você faz hoje?</span><span class="so-hint">Toque pra ver a resposta</span></span><span class="so-face so-back"><span class="so-num">02</span><span class="so-ca">Sou UX/UI Designer Jr. na Itera, em produtos de análise de crédito B2B: estruturação de balanços e geração de insights, junto com produto, engenharia, marketing e relacionamento com o cliente.</span><span></span></span></span></span></button>
+            <button type="button" class="so-card " aria-pressed="false" data-flip="2"><span class="so-tilt"><span class="so-in"><span class="so-face so-front"><span class="so-num">03</span><span class="so-cq">Um trabalho que te representa?</span><span class="so-hint">Toque pra ver a resposta</span></span><span class="so-face so-back"><span class="so-num">03</span><span class="so-ca">No Capacitando em Tecnologia, desenhei como voluntário o portal do aluno, com pesquisa com 30+ usuários. O projeto defende acessibilidade e acesso à educação, que me trouxeram até aqui: estudei com bolsa numa boa escola e em universidade pública.</span><span></span></span></span></span></button>
+            <button type="button" class="so-card " aria-pressed="false" data-flip="3"><span class="so-tilt"><span class="so-in"><span class="so-face so-front"><span class="so-num">04</span><span class="so-cq">Qual seu ponto forte?</span><span class="so-hint">Toque pra ver a resposta</span></span><span class="so-face so-back"><span class="so-num">04</span><span class="so-ca">Traduzir entre design e engenharia, e documentar. Escrevo o porquê de cada decisão pra que outra pessoa consiga manter.</span><span></span></span></span></span></button>
+            <button type="button" class="so-card " aria-pressed="false" data-flip="4"><span class="so-tilt"><span class="so-in"><span class="so-face so-front"><span class="so-num">05</span><span class="so-cq">O que você quer evoluir?</span><span class="so-hint">Toque pra ver a resposta</span></span><span class="so-face so-back"><span class="so-num">05</span><span class="so-ca">Estratégia de produto: ligar cada decisão de design a uma métrica de negócio e participar de dinâmicas estruturadas de cocriação.</span><span></span></span></span></span></button>
+            <button type="button" class="so-card " aria-pressed="false" data-flip="5"><span class="so-tilt"><span class="so-in"><span class="so-face so-front"><span class="so-num">06</span><span class="so-cq">Onde você se vê?</span><span class="so-hint">Toque pra ver a resposta</span></span><span class="so-face so-back"><span class="so-num">06</span><span class="so-ca">No mercado B2B, desenhando produtos que muita gente usa todo dia pra trabalhar. É onde uma decisão de design chega a mais usuários de uma vez.</span><span></span></span></span></span></button>
+          </div>
+        </div>
+        <div class="so-panel" data-panel="2" hidden>
+          <div style="display:flex;flex-direction:column">
+            <div class="so-w"><span class="so-wl">Quem</span><p class="so-t">Guilherme Delarry, Product Designer formado em Ciência da Computação pela UERJ.</p></div>
+            <div class="so-w"><span class="so-wl">O quê</span><p class="so-t">Desenho produtos digitais, da pesquisa à interface, com decisões documentadas.</p></div>
+            <div class="so-w"><span class="so-wl">Quando</span><p class="so-t">Faço design desde 2014 e trabalho com produto desde 2025.</p></div>
+            <div class="so-w"><span class="so-wl">Onde</span><p class="so-t">Rio de Janeiro, Brasil. Hoje na Itera Soluções Tecnológicas.</p></div>
+            <div class="so-w"><span class="so-wl">Por quê</span><p class="so-t">Porque me motiva entregar com excelência, melhorar um pouco a cada dia e ver o trabalho continuar sem mim.</p></div>
+            <div class="so-w"><span class="so-wl">Como</span><p class="so-t">Pesquiso com quem usa, testo antes de investir tempo e escrevo o porquê de cada decisão.</p></div>
+            <div class="so-w" style="border-bottom:1px solid #E6E8EE"><span class="so-wl">Mais</span><p class="so-t">Sou um carioca que não gosta de praia. Gosto de academia, futebol e café. Não paro quieto e estou sempre procurando algo pra aprender ou construir.</p></div>
+          </div>
+        </div>
+        <div class="so-panel" data-panel="3" hidden>
+        <div style="display:flex;flex-direction:column;gap:24px">
+            <div class="so-tlw"><span class="so-rail" aria-hidden="true"></span><span class="so-trail" aria-hidden="true"></span><canvas class="so-rocket" width="19" height="32" role="img" aria-label="Foguete pilotado por uma preguiça astronauta"></canvas>
+      <ol class="so-tl">
+        <li class="so-ti"><span class="so-logo" aria-hidden="true"><img src="/media/logo-itera.png" alt="" class="fit"></span><span class="so-date">Fev 2026 – hoje</span><span style="display:flex;flex-direction:column"><a class="so-org so-ol" href="https://itera.com.br/pt/" target="_blank" rel="noopener noreferrer">Itera Soluções Tecnológicas<span class="so-pc" aria-hidden="true"><span class="tm tm-it"><span class="tm-bar"><img src="/media/logo-itera.png" alt="" class="tm-itlg"><span class="tm-nav"><i>Home</i><i>Sobre a Itera</i><i>Blog</i><i>Contato</i></span><span class="tm-itcta">Agende uma demonstração</span></span><span class="tm-ithero"><b>TRANSFORMAÇÃO, INOVAÇÃO E<br>TECNOLOGIA ESTÃO EM NOSSO DNA.</b><span class="tm-ln" style="width:72%"></span><span class="tm-ln" style="width:56%"></span></span></span><span class="so-ph"><span class="so-logo so-pl" aria-hidden="true"><img src="/media/logo-itera.png" alt="" class="fit"></span><span class="so-pt"><span class="so-pn">Itera Soluções Tecnológicas</span><span class="so-pd">itera.com.br</span></span></span><span class="so-px">Produtos de IA que automatizam a leitura e a padronização de documentos para empresas.</span><span class="so-pf">Abrir site<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></span></a><span class="so-t">UX/UI Designer Jr. · Análise de crédito B2B</span></span></li>
+        <li class="so-ti"><span class="so-logo" aria-hidden="true"><img src="/media/logo-designcircuit.png" alt=""></span><span class="so-date">2025 – hoje</span><span style="display:flex;flex-direction:column"><a class="so-org so-ol" href="https://lnkd.in/p/ddgHKehb" target="_blank" rel="noopener noreferrer">Design Circuit<span class="so-pc" aria-hidden="true"><span class="tm tm-li"><span class="tm-lipost"><span class="tm-lihd"><img src="/media/logo-designcircuit.png" alt=""><span class="tm-lin"><b>Design Circuit</b><i>11 m · Público</i></span><span class="tm-dots">···</span></span><span class="tm-litx">Quando simplicidade resolve problemas complexos de mobilidade urbana. Ontem, nosso aluno <em>Guilherme Delarry</em> apresentou o resultado final da sua prática…</span><img class="tm-limg" src="/media/dc-post.jpg" alt=""></span></span><span class="so-ph"><span class="so-logo so-pl" aria-hidden="true"><img src="/media/logo-designcircuit.png" alt=""></span><span class="so-pt"><span class="so-pn">Design Circuit</span><span class="so-pd">Publicação · LinkedIn</span></span></span><span class="so-px">Escola brasileira de UX e UI Design. Na publicação, a escola comenta meu estudo de caso do Citymapper.</span><span class="so-pf">Ver no LinkedIn<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></span></a><span class="so-t">Formação em Product Design · Destaque em trabalho</span></span></li>
+        <li class="so-ti"><span class="so-logo" aria-hidden="true"><img src="/media/logo-cge.png" alt=""></span><span class="so-date">2024 – 2025</span><span style="display:flex;flex-direction:column"><a class="so-org so-ol" href="https://cge.rj.gov.br/" target="_blank" rel="noopener noreferrer">Controladoria Geral do Estado do RJ<span class="so-pc" aria-hidden="true"><span class="tm tm-cg"><span class="tm-cgtop"><span class="tm-cglg"><b>CGE</b><span class="tm-cgsep"></span><b>GOV<br>RJ</b></span><span class="tm-cgt">CONTROLADORIA GERAL</span><span class="tm-cgsr"></span></span><span class="tm-cgnav"><i>CGE</i><i>Auditoria</i><i>Ouvidoria</i><i>Corregedoria</i><i>Integridade</i><i>Transparência</i></span><span class="tm-cghero"><span class="tm-cgpill"></span><span class="tm-ln w" style="width:70%"></span><span class="tm-ln w" style="width:52%"></span><span class="tm-cgbtn">Saiba mais</span></span></span><span class="so-ph"><span class="so-logo so-pl" aria-hidden="true"><img src="/media/logo-cge.png" alt=""></span><span class="so-pt"><span class="so-pn">Controladoria Geral do Estado do RJ</span><span class="so-pd">cge.rj.gov.br</span></span></span><span class="so-px">Órgão do governo do estado que atua em auditoria, ouvidoria, corregedoria, integridade e transparência.</span><span class="so-pf">Abrir site<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></span></a><span class="so-t">Estagiário · Padrão de relatório adotado como institucional</span></span></li>
+        <li class="so-ti"><span class="so-logo" aria-hidden="true"><img src="/media/logo-uerj.png" alt="" class="fit"></span><span class="so-date">2021 – 2025</span><span style="display:flex;flex-direction:column"><span class="so-org so-ol" tabindex="0">Universidade do Estado do Rio de Janeiro<span class="so-pc" aria-hidden="true"><span class="so-ph"><span class="so-logo so-pl" aria-hidden="true"><img src="/media/logo-uerj.png" alt="" class="fit"></span><span class="so-pt"><span class="so-pn">Universidade do Estado do Rio de Janeiro</span><span class="so-pd">uerj.br</span></span></span><span class="so-px">Universidade pública estadual do Rio de Janeiro, onde me formei em Ciência da Computação.</span></span></span><span class="so-t">Bacharelado em Ciência da Computação · Prêmio de Iniciação à Ciência</span><span class="so-t">TCC: o uso da neurociência como recurso estratégico nos processos de UX design</span></span>
+          <ul class="so-sub">
+            <li class="so-si"><span class="so-sn"><span class="so-logo sm" aria-hidden="true"><img src="/media/logo-capacitando.png" alt=""></span><span style="display:flex;flex-direction:column"><a class="so-org so-ol" href="https://www.instagram.com/cct.uerjzo/" target="_blank" rel="noopener noreferrer">Capacitando em Tecnologia<span class="so-pc" aria-hidden="true"><span class="tm tm-ig"><span class="tm-ighd"><img src="/media/cct-avatar.jpg" alt=""><span class="tm-lin"><b>cct.uerjzo <span class="tm-dots">···</span></b><i>Capacitando em Tecnologia | UERJ</i><span class="tm-igst"><span><b>44</b> posts</span><span><b>237</b> seguidores</span><span><b>143</b> seguindo</span></span><i class="tm-igbio">Projeto de Extensão · Oficinas e Cursos em Tecnologia</i></span></span><span class="tm-igbtn"><i>Seguindo</i><i>Enviar mensagem</i></span><span class="tm-hls"><span class="tm-hl" style="background:#16A34A"></span><span class="tm-hl" style="background:#1F2937"></span><span class="tm-hl" style="background:#DC2626"></span><span class="tm-hl" style="background:#3730A3"></span><span class="tm-hl" style="background:#CA8A04"></span><span class="tm-hl" style="background:#0EA5B7"></span></span><span class="tm-grid"><span class="tm-tile" style="background:#111111"></span><span class="tm-tile" style="background:#13B5C8"></span><span class="tm-tile" style="background:#1F1F1F"></span></span></span><span class="so-ph"><span class="so-logo so-pl" aria-hidden="true"><img src="/media/logo-capacitando.png" alt=""></span><span class="so-pt"><span class="so-pn">Capacitando em Tecnologia</span><span class="so-pd">@cct.uerjzo · Instagram</span></span></span><span class="so-px">Projeto voluntário da UERJ em que desenhei o portal do aluno.</span><span class="so-pf">Ver no Instagram<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></span></a><span class="so-t">Product Designer · Portal do aluno, pesquisa com 30+ usuários</span></span></span></li>
+            <li class="so-si"><span class="so-sn"><span class="so-logo sm" aria-hidden="true"><img src="/media/logo-dac.png" alt=""></span><span style="display:flex;flex-direction:column"><a class="so-org so-ol" href="https://www.instagram.com/dac.uerjzo/" target="_blank" rel="noopener noreferrer">Diretório Acadêmico de Computação<span class="so-pc" aria-hidden="true"><span class="tm tm-ig"><span class="tm-ighd"><img src="/media/logo-dac.png" alt=""><span class="tm-lin"><b>dac.uerjzo <span class="tm-dots">···</span></b><i>Diretório Acadêmico de Computação - UERJ ZO</i><span class="tm-igst"><span><b>86</b> posts</span><span><b>571</b> seguidores</span><span><b>57</b> seguindo</span></span><i class="tm-igbio">Construindo o futuro, ferozes como um Dragão</i></span></span><span class="tm-igbtn"><i>Seguindo</i><i>Enviar mensagem</i></span><span class="tm-hls"><span class="tm-hl" style="background:#111111"></span></span><span class="tm-grid"><span class="tm-tile" style="background:#2B2B2B"></span><span class="tm-tile" style="background:#1E2A44"></span><span class="tm-tile" style="background:#0F2A6B"></span></span></span><span class="so-ph"><span class="so-logo so-pl" aria-hidden="true"><img src="/media/logo-dac.png" alt=""></span><span class="so-pt"><span class="so-pn">Diretório Acadêmico de Computação</span><span class="so-pd">@dac.uerjzo · Instagram</span></span></span><span class="so-px">Diretório Acadêmico de Ciência da Computação da UERJ, onde cuidei da identidade visual.</span><span class="so-pf">Ver no Instagram<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></span></a><span class="so-t">Designer · Identidade visual mantida pelas equipes seguintes</span></span></span></li>
+          </ul>
+        </li>
+        <li class="so-ti" style="border-bottom:1px solid #E6E8EE"><span class="so-logo" aria-hidden="true"><svg viewBox="0 0 28 20" width="30" height="21" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#FFFFFF"/></svg></span><span class="so-date">2014 – 2021</span><span style="display:flex;flex-direction:column"><a class="so-org so-ol" href="https://www.youtube.com/@NITRAUM" target="_blank" rel="noopener noreferrer">Canal no YouTube<span class="so-pc" aria-hidden="true"><span class="tm tm-yt"><span class="tm-ytbar"><svg viewBox="0 0 28 20" width="14" height="10" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#FFFFFF"/></svg><b>YouTube</b><span class="tm-ytsr"></span></span><span class="tm-ythd"><img src="/media/yt-avatar.jpg" alt=""><span class="tm-lin"><b>NITRAUM - Motion designer &amp; Intro Maker</b><i>@NITRAUM · 174 inscritos · 23 vídeos</i><span class="tm-ytsub">Inscrito</span></span></span><span class="tm-tabs"><i>Início</i><i class="on">Vídeos</i><i>Playlists</i></span><img class="tm-ytth" src="/media/yt-thumbs.jpg" alt=""></span><span class="so-ph"><span class="so-logo so-pl" aria-hidden="true"><svg viewBox="0 0 28 20" width="30" height="21" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#FFFFFF"/></svg></span><span class="so-pt"><span class="so-pn">Canal no YouTube</span><span class="so-pd">@NITRAUM · YouTube</span></span></span><span class="so-px">Meu canal de vinhetas 3D animadas, feitas pra outros canais entre 2014 e 2021.</span><span class="so-pf">Ver canal<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></span></a><span class="so-t">Vinhetas 3D animadas para outros canais</span></span></li>
+      </ol>
+      </div>
+    </div>
+        </div>
+      </div>
+  
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById('sobre')!;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const opts = Array.from(root.querySelectorAll<HTMLButtonElement>('.sv-hseg .so-opt'));
+  const panels = Array.from(root.querySelectorAll<HTMLElement>('.so-panel'));
+  const fade = root.querySelector<HTMLElement>('.so-fade')!;
+  let f = 0, t: ReturnType<typeof setTimeout> | undefined;
+
+  /* troca de formato: fade curto entre os painéis */
+  function set(n: number) {
+    if (n === f) return;
+    f = n; clearTimeout(t);
+    opts.forEach((o, i) => { o.classList.toggle('on', i === n); o.setAttribute('aria-selected', String(i === n)); });
+    fade.classList.add('out');
+    t = setTimeout(() => {
+      panels.forEach((p, i) => p.toggleAttribute('hidden', i !== n));
+      fade.classList.remove('out');
+      if (n === 3) place();
+    }, 160);
+  }
+  // aba clicada: se a fileira rola pro lado (celular), centraliza a aba, que fica inteira e deixa a vizinha à vista
+  function reveal(tab: HTMLElement) {
+    const sc = tab.parentElement!; if (sc.scrollWidth <= sc.clientWidth + 1) return;
+    const tr = tab.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+    const x = tr.left - sr.left + sc.scrollLeft + tr.width / 2 - sc.clientWidth / 2;
+    sc.scrollTo({ left: Math.max(0, x), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  opts.forEach((o, i) => o.addEventListener('click', () => { reveal(o); set(i); }));
+
+  /* flashcards: viram no clique */
+  root.querySelectorAll<HTMLButtonElement>('[data-flip]').forEach((c) => c.addEventListener('click', () => {
+    const on = !c.classList.contains('flip');
+    c.classList.toggle('flip', on); c.setAttribute('aria-pressed', String(on));
+  }));
+
+  /* tilt: o card inclina em 3D seguindo o mouse e volta com mola ao sair */
+  const tiltBox = root.querySelector<HTMLElement>('[data-tilt]');
+  let tCard: HTMLElement | null = null;
+  const tiltReset = () => { if (tCard) { const s = tCard.querySelector<HTMLElement>('.so-tilt')!; s.classList.remove('live'); s.style.transform = ''; tCard = null; } };
+  tiltBox?.addEventListener('mousemove', (e) => {
+    if (reduce) return;
+    const card = (e.target as Element).closest<HTMLElement>('.so-card');
+    if (card !== tCard) tiltReset();
+    if (!card) return;
+    tCard = card;
+    const s = card.querySelector<HTMLElement>('.so-tilt')!, r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    s.classList.add('live');
+    s.style.transform = 'rotateX(' + (-py * 14).toFixed(2) + 'deg) rotateY(' + (px * 14).toFixed(2) + 'deg) scale(1.03)';
+  });
+  tiltBox?.addEventListener('mouseleave', tiltReset);
+
+  /* foguete em pixel com a preguiça astronauta (a tatuagem); chama alterna entre 2 quadros */
+  const tl = root.querySelector<HTMLElement>('.so-tlw');
+  const trail = root.querySelector<HTMLElement>('.so-trail');
+  const rk = root.querySelector<HTMLCanvasElement>('.so-rocket');
+  const sprite = [
+      '......kkkkkkk......',
+      '....kkllllllkk.....',
+      '...kllmmmmmmmlk....',
+      '..kllmmmmmmmmmlk...',
+      '..klmmgggggggmmlk..',
+      '.kllmgggggggggmllk.',
+      '.klmkkkgggggkkkmlk.',
+      '.klmkwkkgggkkwkmlk.',
+      '.klmmkkggggkkmmmlk.',
+      '.klmmggggkggggmmlk.',
+      '..klmmgkgggkgmmlk..',
+      '..kllmmgkkkgmmllk..',
+      '...kllmmmmmmmllk...',
+      '....kkllllllkk.....',
+      '...mm.kkkkkkk.mm...',
+      '...kmmkwwwwwkmmk...',
+      '....kmwwwwwwwmk....',
+      '.....kwwbbbwwk.....',
+      '.....kwbwwwbwk.....',
+      '.....kwbwwwbwk.....',
+      '.....kwwbbbwwk.....',
+      '.....kwwwwwwwk.....',
+      '.....kwwwwwwwk.....',
+      '....bkwwwwwwwkb....',
+      '...bbkwwwwwwwkbb...',
+      '..bbbkwwwwwwwkbbb..',
+      '..bbkkkkkkkkkkkbb..'
+  ];
+  const flames = [
+    ['......kbbbbbk......', '......bwwbwwb......', '.......bwbwb.......', '........bwb........', '.........b.........'],
+    ['......kbbbbbk......', '......bwbwbwb......', '......bwwbwwb......', '.......bwbwb.......', '........b.b........']
+  ];
+  const colors: Record<string, string> = { k: '#0B0D14', w: '#FFFFFF', g: '#CDD0DA', m: '#636878', b: '#263CDD', l: '#E6E8EE' };
+  function draw(fr: number) {
+    if (!rk) return;
+    const ctx = rk.getContext('2d')!; ctx.clearRect(0, 0, 19, 32);
+    sprite.concat(flames[fr]).forEach((r, y) => { for (let x = 0; x < r.length; x++) { const c = colors[r[x]]; if (c) { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); } } });
+  }
+  // o foguete sobe pela linha do tempo conforme a pessoa rola: começa no YouTube e chega em "hoje"
+  function place() {
+    if (!tl || !rk || f !== 3) return;
+    const r = tl.getBoundingClientRect(), vh = window.innerHeight || 800, h = r.height;
+    const p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (h + vh * 0.25)));
+    const rh = rk.offsetHeight || 96, y = (1 - p) * (h - rh);
+    rk.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+    if (trail) trail.style.height = Math.max(0, h - y - rh * 0.625).toFixed(1) + 'px';
+  }
+  window.addEventListener('scroll', place, { passive: true });
+  window.addEventListener('resize', place);
+  if (reduce) draw(0);
+  else { let last = 0, fr = 0; const loop = (now: number) => { if (now - last > 120) { last = now; fr = 1 - fr; draw(fr); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+</script>

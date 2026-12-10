@@ -1,0 +1,173 @@
+---
+// Efeitos da Home: loading em pixel, smooth scroll na roda, cursor, reveal e sons (portado do HomeTopo)
+import '../styles/home.css';
+---
+<div class="hx-lbl" aria-hidden="true"><b></b></div>
+<div class="hx-cur" aria-hidden="true"><i></i></div>
+<button class="hx-snd" type="button" aria-pressed="false" aria-label="Ligar sons">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6v4h2.5l3.5 3V3L5 6H2.5Z"></path><path class="hx-son" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" hidden></path><path class="hx-soff" d="M11 6l3 4M14 6l-3 4"></path></svg><span class="hx-stxt">Ligar sons</span>
+</button>
+<canvas class="hx-load" aria-hidden="true"></canvas>
+
+<script>
+  const main = document.querySelector('main');
+  const cur = document.querySelector<HTMLElement>('.hx-cur')!;
+  const lblEl = document.querySelector<HTMLElement>('.hx-lbl')!;
+  const lblTxt = lblEl.querySelector('b')!;
+  const sndBtn = document.querySelector<HTMLButtonElement>('.hx-snd')!;
+  const load = document.querySelector<HTMLCanvasElement>('.hx-load')!;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let snd = false;
+  let ac: AudioContext | undefined;
+  let lastBlip = 0;
+
+  /* 1. loading: tela coberta de pixels azuis que somem em ordem aleatória (~650ms) */
+  function runLoader() {
+    const px = 24, W = Math.ceil(window.innerWidth / px), H = Math.ceil(window.innerHeight / px);
+    load.width = W; load.height = H;
+    const ctx = load.getContext('2d')!, n = W * H, order = new Float32Array(n);
+    for (let i = 0; i < n; i++) order[i] = Math.random() * 0.75 + ((i % W) / W) * 0.25;
+    const dur = reduce ? 200 : 650, t0 = performance.now();
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / dur);
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#263CDD';
+      if (reduce) { ctx.globalAlpha = 1 - p; ctx.fillRect(0, 0, W, H); }
+      else for (let i = 0; i < n; i++) if (order[i] >= p) ctx.fillRect(i % W, (i / W) | 0, 1, 1);
+      if (p < 1) requestAnimationFrame(step); else load.style.display = 'none';
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* 2. smooth scroll: roda do mouse interpolada; toque e teclado ficam nativos */
+  function initSmooth() {
+    const se = document.scrollingElement || document.documentElement;
+    let target = se.scrollTop, curY = se.scrollTop, anim = false, self = false;
+    const max = () => se.scrollHeight - window.innerHeight;
+    const tick = () => {
+      curY += (target - curY) * 0.12;
+      if (Math.abs(target - curY) < 0.5) { curY = target; anim = false; }
+      self = true; window.scrollTo(0, curY);
+      if (anim) requestAnimationFrame(tick);
+    };
+    const go = (y: number) => { target = Math.max(0, Math.min(max(), y)); if (!anim) { anim = true; curY = se.scrollTop; requestAnimationFrame(tick); } };
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const t = e.target as Element;
+      if (t.closest && t.closest('textarea, [data-native-scroll]')) return;
+      e.preventDefault();
+      const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      go((anim ? target : se.scrollTop) + d);
+    }, { passive: false });
+    window.addEventListener('scroll', () => { if (self) { self = false; return; } if (!anim) { target = se.scrollTop; curY = se.scrollTop; } });
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+      const id = a.getAttribute('href')!.slice(1);
+      const el = id && id !== 'top' ? document.getElementById(id) : null;
+      if (id && id !== 'top' && !el) return;
+      e.preventDefault();
+      go(el ? el.getBoundingClientRect().top + se.scrollTop : 0);
+    });
+  }
+
+  /* 3. cursor: bolinha que segue com atraso; vira anel em clicáveis, "Ver case" nas capas, encolhe no clique */
+  function initCursor() {
+    document.documentElement.classList.add('hx-on');
+    let x = -100, y = -100, cx = x, cy = y, lx = x, ly = y, lbl = '';
+    let lastLink: Element | null = null;
+    const SEL = 'a, button, [role="button"], [role="tab"], label, select, summary';
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      const t = e.target as Element;
+      const cover = t.closest?.('.cover');
+      const link = !cover && t.closest?.(SEL);
+      cur.classList.toggle('link', !!link);
+      cur.classList.toggle('inv', !!t.closest?.('#contato'));
+      cur.classList.toggle('hide', !!t.closest?.('input, textarea'));
+      const next = cover ? 'Ver case' : '';
+      if (next !== lbl) { lbl = next; lblEl.classList.toggle('on', !!lbl); if (lbl) lblTxt.textContent = lbl; }
+      if (link && link !== lastLink) blip('hover');
+      lastLink = link || null;
+    });
+    window.addEventListener('pointerdown', () => cur.classList.add('down'));
+    window.addEventListener('pointerup', () => cur.classList.remove('down'));
+    document.addEventListener('mouseleave', () => { x = y = -100; });
+    const k = reduce ? 1 : 0.22, kl = reduce ? 1 : 0.14;
+    const loop = () => {
+      cx += (x - cx) * k; cy += (y - cy) * k; lx += (x - lx) * kl; ly += (y - ly) * kl;
+      cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      lblEl.style.transform = 'translate3d(' + lx + 'px,' + ly + 'px,0)';
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  /* 5. reveal: só cases, paralelos, depoimentos e título do footer; hero e sobre ficam fora */
+  function initReveal() {
+    if (!main || !('IntersectionObserver' in window)) return;
+    const groups: [string, number[]][] = [['.row', [0]], ['.pp-it', [0, 120, 200]], ['.dp-wrap', [0]], ['.ft-h', [0]]];
+    const vh = window.innerHeight;
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach((en) => { if (!en.isIntersecting) return; en.target.classList.add('hx-in'); io.unobserve(en.target); });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    groups.forEach(([sel, delays]) => {
+      main.querySelectorAll<HTMLElement>(sel).forEach((el, i) => {
+        if (el.getBoundingClientRect().top < vh) return;
+        el.style.transitionDelay = (delays[i] ?? delays[delays.length - 1]) + 'ms';
+        el.classList.add('hx-rv'); io.observe(el);
+        el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
+      });
+    });
+  }
+
+  /* 4. sons: gerados no Web Audio, curtos e baixos; liga/desliga fica salvo */
+  function blip(kind: 'hover' | 'click') {
+    if (!snd || !ac || ac.state !== 'running') return;
+    const now = ac.currentTime;
+    if (kind === 'hover' && lastBlip && now - lastBlip < 0.05) return;
+    lastBlip = now;
+    const o = ac.createOscillator(), g = ac.createGain(), hover = kind === 'hover';
+    o.type = hover ? 'sine' : 'triangle';
+    o.frequency.setValueAtTime(hover ? 1800 : 520, now);
+    if (!hover) o.frequency.exponentialRampToValueAtTime(260, now + 0.06);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(hover ? 0.025 : 0.06, now + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + (hover ? 0.03 : 0.08));
+    o.connect(g).connect(ac.destination); o.start(now); o.stop(now + 0.1);
+  }
+  function setSnd(on: boolean) {
+    snd = on;
+    const txt = on ? 'Desligar sons' : 'Ligar sons';
+    sndBtn.setAttribute('aria-pressed', String(on));
+    sndBtn.setAttribute('aria-label', txt);
+    sndBtn.querySelector('.hx-stxt')!.textContent = txt;
+    (sndBtn.querySelector('.hx-son') as SVGElement).toggleAttribute('hidden', !on);
+    (sndBtn.querySelector('.hx-soff') as SVGElement).toggleAttribute('hidden', on);
+  }
+  function initSound() {
+    const unlock = () => {
+      if (!ac) { try { ac = new (window.AudioContext || (window as any).webkitAudioContext)(); } catch { /* sem áudio */ } }
+      if (ac && ac.state === 'suspended') ac.resume();
+    };
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    document.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      if (t.closest?.('a, button, [role="tab"]') && !t.closest('.hx-snd')) blip('click');
+    });
+    sndBtn.addEventListener('click', () => {
+      setSnd(!snd);
+      try { localStorage.setItem('hx-snd', snd ? 'on' : 'off'); } catch { /* modo privado */ }
+      if (snd) setTimeout(() => blip('click'), 0);
+    });
+  }
+
+  try { if (localStorage.getItem('hx-snd') === 'on') setSnd(true); } catch { /* modo privado */ }
+  runLoader();
+  if (!reduce) initSmooth();
+  let curOn = false;
+  window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !curOn) { curOn = true; initCursor(); } });
+  initSound();
+  setTimeout(initReveal, 450);
+</script>

@@ -1,0 +1,132 @@
+---
+import '../styles/footer.css';
+---
+<footer class="ft" id="contato">
+  <canvas class="ft-bg" role="img" aria-label="Rio de Janeiro visto do Corcovado, em pixel"></canvas>
+  <div class="ft-wrap">
+    <div class="ft-top">
+      <div class="ft-main">
+        <h2 class="ft-h">Bora conversar?</h2>
+        <button class="ft-mrow al-rise hit ft-mail" type="button" data-copy aria-label="Copiar e-mail delarryguilherme@gmail.com"><span class="clip"><span data-t="delarryguilherme@gmail.com">delarryguilherme@gmail.com</span></span><svg class="ft-cpi" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="14" height="15" rx="3" fill="currentColor"/><rect x="2" y="7" width="14" height="15" rx="3" fill="currentColor" stroke="#263CDD" stroke-width="2"/></svg></button>
+      </div>
+    </div>
+    <ul class="ft-links">
+      <li><a class="al-rise hit" href="https://www.linkedin.com/in/guilherme-delarry/" target="_blank" rel="noopener"><span class="clip"><span data-t="LinkedIn">LinkedIn</span></span><svg class="ft-arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li>
+      <li><a class="al-rise hit" href="https://docs.google.com/document/d/1XlGNLX-fv6D6YJbgrSGDcLISVL2pC6NjSWpEuV44AB8/export?format=pdf" target="_blank" rel="noopener"><span class="clip"><span data-t="Currículo (PDF)">Currículo (PDF)</span></span><svg class="ft-arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li>
+    </ul>
+    <div class="ft-bot">
+      <span class="ft-sign"><svg width="112" height="45" viewBox="0 0 168 67" fill="none" role="img" aria-label="Guilherme Delarry" style="display:block;overflow:visible"><path d="M28.3458 21.3846C21.411 21.3846 42.8352 7.94912 37.7874 3.31403C26.8406 -6.73768 3.16033 27.9095 1.68713 35.6273C-1.27433 51.1419 31.9094 9.91594 30.0693 35.9832M30.0693 35.9832C29.6373 42.1027 18.033 73.2564 7.41726 63.6884C1.50351 58.3583 27.1113 39.0324 30.0693 35.9832ZM30.0693 35.9832C36.6957 29.1524 45.0399 21.3495 52.8445 15.733C59.538 10.9161 43.7632 30.2855 43.7632 38.3955M44.0844 14.4968C48.4903 1.99223 75.4969 6.37437 68.6567 24.2081M68.6567 24.2081C51.0397 70.1343 15.154 28.0057 68.6567 24.2081ZM68.6567 24.2081C75.8554 23.6971 89.1833 33.8491 104.96 34.6375C125.498 35.6637 145.397 31.0101 165.71 30.7771" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <a class="ft-up" href="#top" data-top>Voltar ao topo<svg class="ft-arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></a>
+    </div>
+  </div>
+  <div class="ft-toast" role="status" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="ft-tt"></span></div>
+</footer>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.ft')!;
+  const cv = root.querySelector<HTMLCanvasElement>('.ft-bg')!;
+  const wrap = root.querySelector<HTMLElement>('.ft-wrap')!;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0 = performance.now();
+  const px = 3;
+  let W = 0, H = 0, tk = -1, tb = 0, L: Float32Array | null = null, img: ImageData | null = null;
+  const src = new Image();
+
+  /* foto do Rio em dither branco animado sobre o azul */
+  function prep() {
+    const Wn = Math.max(4, Math.ceil(root.clientWidth / px)), Hf = Math.max(4, Math.ceil(root.clientHeight / px)), Hn = Hf + Math.ceil(200 / px);
+    const top = wrap.querySelector('.ft-top');
+    const tkn = top ? Math.round(top.getBoundingClientRect().height) : 0;
+    if (W === Wn && H === Hn && tk === tkn && L) return;
+    W = Wn; H = Hn; tk = tkn; cv.width = W * px; cv.height = H * px;
+    const t = document.createElement('canvas'); t.width = W; t.height = H;
+    const c = t.getContext('2d', { willReadFrequently: true })!;
+    const s = Math.max(W / src.width, H / src.height), sw = W / s, sh = H / s;
+    const narrow = root.clientWidth <= 768;
+    if (narrow) {
+      // celular/tablet: a foto some atrás do texto (topo) e o Cristo vai pro espaço livre entre o texto e o "Voltar ao topo"
+      tb = top ? (top.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 24) / px : Hf * 0.4;
+      const band = (root.clientHeight - 120) / px, z = s * 1.35;
+      const iw = src.width * z, ih = src.height * z;
+      const ox = Math.max(W - iw, Math.min(0, W / 2 - 0.63 * iw)); // Cristo em 63% da largura da foto
+      const oy = Math.max(H - ih, Math.min(0, (tb + band) / 2 - 0.6 * ih)); // e em 60% da altura
+      c.drawImage(src, ox, oy, iw, ih);
+    } else {
+      c.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, W, H);
+    }
+    const d = c.getImageData(0, 0, W, H).data, Ln = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) {
+      // máscara: desktop fraca em cima e forte embaixo; celular zerada atrás do texto
+      const fy = narrow ? Math.max(0, Math.min(1, (y - tb) * px / 120)) : 0.08 + 0.92 * Math.pow(Math.min(1, y / Hf), 1.4);
+      // faixa de baixo apagada pro "Voltar ao topo" ficar legível
+      const db = Math.abs(y - (Hf - 70 / px)) * px, fb = db < 70 ? 0.08 : Math.min(1, 0.08 + (db - 70) / 90);
+      for (let x = 0; x < W; x++) {
+        const fx = narrow ? 0.85 : Math.max(0.12, Math.min(1, (x / W - 0.18) / 0.4));
+        const i = y * W + x;
+        let br = (d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114) / 255;
+        br = Math.max(0, Math.min(1, (br - 0.35) * 2.2));
+        Ln[i] = br * fx * fy * fb;
+      }
+    }
+    L = Ln; img = null;
+  }
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function draw(now: number) {
+    if (!L) return;
+    const CW = W * px, ctx = cv.getContext('2d')!;
+    if (!img || img.width !== CW) img = ctx.createImageData(CW, H * px);
+    const o = img.data;
+    const t = still ? 0 : Math.floor((now - t0) / 90);
+    const shx = t % 4, shy = (t >> 2) % 4;
+    for (let gy = 0; gy < H; gy++) {
+      const wave = still ? 0 : Math.sin(gy * 0.12 - t * 0.3) * 0.05;
+      for (let gx = 0; gx < W; gx++) {
+        const br = L[gy * W + gx];
+        const th = (B[((gy + shy) & 3) * 4 + ((gx + shx) & 3)] + 0.5) / 16;
+        const lit = br > 0.02 && br + wave > th;
+        const r = lit ? 255 : 38, g = lit ? 255 : 60, b = lit ? 255 : 221;
+        for (let yy = 0; yy < px; yy++) {
+          let k = ((gy * px + yy) * CW + gx * px) * 4;
+          for (let xx = 0; xx < px; xx++, k += 4) { o[k] = r; o[k + 1] = g; o[k + 2] = b; o[k + 3] = 255; }
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  src.onload = () => {
+    prep();
+    if (still) draw(t0);
+    else { let last = 0; const step = (now: number) => { if (now - last > 90) { last = now; draw(now); } requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  };
+  src.src = '/media/rio.jpg';
+  new ResizeObserver(() => { if (src.complete && src.naturalWidth) { prep(); if (still) draw(t0); } }).observe(root);
+
+  /* rubber band: no fim da página o footer passa um pouco e volta com mola (estilo iOS) */
+  if (!still) {
+    let over = 0, ty: number | null = null, rb: ReturnType<typeof setTimeout> | undefined;
+    const atEnd = () => { const se = document.scrollingElement || document.documentElement; return se.scrollTop + window.innerHeight >= se.scrollHeight - 2; };
+    const moving = (tr: string, tf: string) => [cv, wrap].forEach((el) => { el.style.transition = tr; el.style.transform = tf; });
+    const band = (o: number) => { const d = window.innerHeight, c = 0.55, x = Math.min(190, (o * d * c) / (d + c * Math.abs(o))); moving('none', 'translateY(' + (-x).toFixed(1) + 'px)'); };
+    const release = () => { over = 0; clearTimeout(rb); moving('transform .5s cubic-bezier(0.32,0.72,0,1)', 'translateY(0)'); };
+    window.addEventListener('wheel', (e) => {
+      if (e.deltaY <= 0 || !atEnd()) { if (over) release(); return; }
+      over += e.deltaY; band(over);
+      clearTimeout(rb); rb = setTimeout(release, 140);
+    }, { passive: true });
+    window.addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; over = 0; }, { passive: true });
+    window.addEventListener('touchmove', (e) => { if (ty == null || !atEnd()) return; over = Math.max(0, ty - e.touches[0].clientY); band(over); }, { passive: true });
+    window.addEventListener('touchend', release, { passive: true });
+  }
+
+  /* copiar e-mail + toast */
+  const toast = root.querySelector<HTMLElement>('.ft-toast')!, tt = toast.querySelector('.ft-tt')!;
+  let tid: ReturnType<typeof setTimeout> | undefined;
+  root.querySelector('[data-copy]')!.addEventListener('click', () => {
+    const show = () => { tt.textContent = 'E-mail copiado'; toast.classList.add('on'); clearTimeout(tid); tid = setTimeout(() => { toast.classList.remove('on'); tt.textContent = ''; }, 2000); };
+    try { navigator.clipboard.writeText('delarryguilherme@gmail.com').then(show, show); } catch { show(); }
+  });
+  root.querySelector('[data-top]')!.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+</script>

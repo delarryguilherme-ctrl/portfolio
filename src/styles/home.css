@@ -1,0 +1,35 @@
+/* portado de HomeTopo.dc.html */
+body{margin:0;background:#FFFFFF}
+/* cursor */
+.hx-cur,.hx-lbl{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;border-radius:50%;opacity:0}
+.hx-on .hx-cur,.hx-on .hx-lbl{opacity:1}
+.hx-cur{width:48px;height:48px;margin:-24px 0 0 -24px;background:#0B0D14}
+.hx-cur>i{display:block;width:100%;height:100%;border-radius:50%;background:inherit;transform:scale(.21);transition:transform .25s cubic-bezier(0.23,1,0.32,1),background-color .2s ease,box-shadow .2s ease}
+.hx-cur{background:transparent}
+.hx-cur>i{background:#0B0D14}
+.hx-cur.link>i{transform:scale(1);background:transparent;box-shadow:inset 0 0 0 1.5px #0B0D14}
+.hx-cur.down>i{transform:scale(.15)}
+.hx-cur.link.down>i{transform:scale(.8)}
+.hx-cur.inv>i{background:#FFFFFF}
+.hx-cur.inv.link>i{background:transparent;box-shadow:inset 0 0 0 1.5px #FFFFFF}
+.hx-cur.hide>i{transform:scale(0)}
+.hx-lbl{width:96px;height:96px;margin:-48px 0 0 -48px;display:flex;align-items:center;justify-content:center}
+.hx-lbl>b{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#0B0D14;color:#FFFFFF;font:450 var(--fs-s)/1 'Inter Variable','Inter',system-ui,sans-serif;letter-spacing:-0.02em;transform:scale(0);transition:transform .25s cubic-bezier(0.23,1,0.32,1)}
+.hx-lbl.on>b{transform:scale(1)}
+.hx-on .hx-lbl.on~.hx-cur>i{transform:scale(0)}
+.hx-on,.hx-on *{cursor:none !important}.hx-on input,.hx-on textarea{cursor:text !important}
+/* loading em pixel */
+.hx-load{position:fixed;inset:0;z-index:9999;pointer-events:none;display:block;width:100%;height:100%;image-rendering:pixelated}
+/* som */
+.hx-snd{position:fixed;left:24px;bottom:24px;z-index:9997;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #E6E8EE;border-radius:2px;background:#FFFFFF;color:#0B0D14;font:450 var(--fs-s)/1 'Inter Variable','Inter',system-ui,sans-serif;letter-spacing:-0.02em;cursor:pointer}
+.hx-snd svg{width:var(--ic);height:var(--ic)}
+.hx-snd:focus-visible{outline:2px solid #263CDD;outline-offset:2px}
+/* press: resposta no pointer-down, 100ms ease-out; usa a propriedade scale pra não brigar com transform dos módulos */
+html .pill,html .hc-btn,html a.ft-up,html .hx-snd,html .so-opt,html .dp-tab{transition-property:background-color,color,scale;transition-duration:.2s,.2s,.1s;transition-timing-function:ease,ease,ease-out}
+html .pill:active,html .hc-btn:active,html a.ft-up:active,html .hx-snd:active,html .so-opt:active,html .dp-tab:active{scale:.97}
+/* hover com movimento só em mouse: no toque o tap dispara hover fantasma */
+/* reveal no scroll: 4 momentos, uma vez só; estado escondido só entra via JS */
+.hx-rv{opacity:0;translate:0 16px;transition:opacity .6s cubic-bezier(0.23,1,0.32,1),translate .6s cubic-bezier(0.23,1,0.32,1)}
+.hx-rv.hx-in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.hx-rv{translate:none;transition:opacity .4s ease}}
+@media (max-width:768px){.hx-gap{height:96px !important}.hx-snd{left:16px;bottom:16px}}

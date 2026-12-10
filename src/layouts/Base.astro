@@ -1,0 +1,27 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/tokens.css';
+interface Props { title?: string; description?: string }
+const {
+  title = 'Guilherme Delarry · Product Designer',
+  description = 'Formado em Computação, desenho produtos simples de usar e fáceis de manter. Antes na Controladoria Geral do Estado do RJ, hoje na Itera.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/media/linkedin-banner.jpg" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

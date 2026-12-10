@@ -1,0 +1,75 @@
+---
+import '../styles/depoimentos.css';
+---
+<section style="width:100%;background:#FFFFFF;font-family:'Inter Variable','Inter',system-ui,sans-serif;color:#0B0D14">
+  <div class="dp-wrap" style="display:flex;flex-direction:column;gap:96px">
+    <div style="display:flex;align-items:flex-start;gap:8px">
+      <h2 class="dp-trim" style="margin:0;font-size:var(--fs-h2);font-weight:550;line-height:1.3;letter-spacing:-0.02em">Depoimentos</h2>
+      <span class="dp-trim" style="font-size:var(--fs-m);font-weight:450;line-height:1.5;letter-spacing:-0.02em;color:#636878">[2]</span>
+    </div>
+    <div class="dp-grid" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:64px;align-items:stretch">
+      <div class="dp-tl" style="grid-column:span 3" role="tablist" aria-label="Quem deu o depoimento">
+        <div class="dp-tabs">
+          <button type="button" role="tab" class="dp-tab on" aria-selected="true" data-k="0"><span style="display:inline-flex;align-items:center;gap:12px"><img class="dp-lg fit" src="/media/logo-uerj.png" alt="">UERJ</span></button>
+          <button type="button" role="tab" class="dp-tab" aria-selected="false" data-k="1"><span style="display:inline-flex;align-items:center;gap:12px"><img class="dp-lg " src="/media/logo-cge.png" alt="">CGE-RJ</span></button>
+        </div>
+      </div>
+      <div class="dp-pn" style="grid-column:span 9" role="tabpanel">
+        <div class="dp-card">
+          <div class="dp-fade dp-long" data-item="0" style="display:flex;flex-direction:column;gap:32px;flex:1">
+            <svg class="dp-mark" width="40" height="32" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><path d="M0 32V19.2C0 8.6 5.1 2.2 15.4 0l1.8 4.3C11.6 6 8.9 9.4 8.6 14.4H16V32H0Zm23 0V19.2C23 8.6 28.1 2.2 38.4 0l1.6 4.3c-5.6 1.7-8.3 5.1-8.6 10.1H39V32H23Z"/></svg>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <p class="dp-q">Tenho profunda gratidão pelo Delarry. Acredito que ele tem o mundo inteiro esperando após a faculdade, pela competência que ele tem em todos os aspectos, tanto acadêmico quanto profissional.</p><p class="dp-q">A preocupação dele em fazer a entrega de projetos eu nunca vi igual, eu vi ele criando a documentação de absolutamente tudo nos mínimos detalhes no projeto de extensão em que coordeno, além de ajudar a recrutar a equipe para dar continuidade ao projeto do site e manter o padrão de qualidade que ele estabeleceu.</p><p class="dp-q">É isso que se chama ética e responsabilidade pessoal, é importante dizer que nem todo mundo tem isso, é algo dele. Eu queria que o Delarry fosse um exemplo para todos.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:16px">
+              <span class="dp-av" style="background:url(/media/fred.jpg) center / cover no-repeat #E6E8EE;color:#0B0D14" aria-hidden="true"></span>
+              <span style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:var(--fs-m);font-weight:550;line-height:1.3">Prof. Dr. Fred Sauer</span>
+                <span style="font-size:var(--fs-s);font-weight:450;line-height:1.5;color:#636878">Professor</span>
+              </span>
+            </div>
+          </div>
+          <div class="dp-fade" data-item="1" hidden style="display:flex;flex-direction:column;gap:32px;flex:1">
+            <svg class="dp-mark" width="40" height="32" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><path d="M0 32V19.2C0 8.6 5.1 2.2 15.4 0l1.8 4.3C11.6 6 8.9 9.4 8.6 14.4H16V32H0Zm23 0V19.2C23 8.6 28.1 2.2 38.4 0l1.6 4.3c-5.6 1.7-8.3 5.1-8.6 10.1H39V32H23Z"/></svg>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <p class="dp-q">O Guilherme trabalhou na Controladoria Geral do Estado de forma correta e assertiva. Sempre foi ótimo colaborador, desta forma, recomendo sua contratação.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:16px">
+              <span class="dp-av" style="background:url(/media/cid.jpg) center / cover no-repeat #E6E8EE;color:#0B0D14" aria-hidden="true"></span>
+              <span style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:var(--fs-m);font-weight:550;line-height:1.3">Cid do Carmo Jr.</span>
+                <span style="font-size:var(--fs-s);font-weight:450;line-height:1.5;color:#636878">Auditor do Estado</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* abas com temporizador: a barra da aba enche e passa pro próximo; pausa com mouse ou foco */
+  const wrap = document.querySelector<HTMLElement>('.dp-wrap')!;
+  const tabs = Array.from(wrap.querySelectorAll<HTMLButtonElement>('.dp-tab'));
+  const cards = Array.from(wrap.querySelectorAll<HTMLElement>('.dp-fade[data-item]'));
+  let i = 0, fading = false, t: ReturnType<typeof setTimeout> | undefined;
+  function pick(n: number) {
+    if (n === i && !fading) return;
+    clearTimeout(t);
+    tabs.forEach((b, k) => { b.classList.toggle('on', k === n); b.setAttribute('aria-selected', String(k === n)); });
+    fading = true; cards[i].classList.add('out');
+    t = setTimeout(() => {
+      cards.forEach((c, k) => { c.toggleAttribute('hidden', k !== n); c.classList.toggle('out', k === n); });
+      requestAnimationFrame(() => requestAnimationFrame(() => cards[n].classList.remove('out')));
+      i = n; fading = false;
+    }, 160);
+  }
+  tabs.forEach((b, k) => {
+    b.addEventListener('click', () => pick(k));
+    b.addEventListener('animationend', (e) => { if (k === i && (e.animationName === 'tfill' || e.animationName === 'tfillx')) pick((i + 1) % tabs.length); });
+  });
+  const pause = () => wrap.classList.add('dp-paused'), resume = () => wrap.classList.remove('dp-paused');
+  wrap.addEventListener('mouseenter', pause); wrap.addEventListener('mouseleave', resume);
+  wrap.addEventListener('focusin', pause); wrap.addEventListener('focusout', (e) => { if (!wrap.contains(e.relatedTarget as Node)) resume(); });
+</script>
