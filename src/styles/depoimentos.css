@@ -13,7 +13,7 @@ section{}
 .dp-tab.on::after{opacity:1;animation:tfill var(--dur,8s) linear forwards}
 .dp-paused .dp-tab.on::after{animation-play-state:paused}
 @keyframes tfill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.dp-card{background:var(--c-white);border:1px solid var(--c-g10);border-radius:2px;padding:48px;box-sizing:border-box;min-height:100%;display:flex;flex-direction:column}
+.dp-card{background:var(--c-white);border:1px solid var(--c-g10);border-radius:var(--r);padding:48px;box-sizing:border-box;min-height:100%;display:flex;flex-direction:column}
 .dp-mark{display:block;color:var(--c-g50)}
 .dp-fade{transition:opacity .25s cubic-bezier(0.23,1,0.32,1),transform .25s cubic-bezier(0.23,1,0.32,1)}
 .dp-fade.out{opacity:0;transform:translateY(6px)}
@@ -22,11 +22,11 @@ section{}
 .dp-long .dp-q{font-size:var(--fs-l);line-height:1.5;--ls:var(--ls-l)}
 /* altura fixa no desktop: o card não pula quando o depoimento troca sozinho */
 @media (min-width:1025px){.dp-card{min-height:690px}}
-.dp-lg{flex:none;width:40px;height:40px;border-radius:2px;border:1px solid var(--c-g10);background:var(--c-white);box-sizing:border-box;object-fit:cover;display:block}
+.dp-lg{flex:none;width:40px;height:40px;border-radius:var(--r);border:1px solid var(--c-g10);background:var(--c-white);box-sizing:border-box;object-fit:cover;display:block}
 .dp-lg.fit{object-fit:contain;padding:2px}
 .dp-card .dp-lg{width:48px;height:48px}
 .dp-q.dp-ph{color:var(--c-g50)}
-.dp-av{flex:none;width:48px;height:48px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-m);font-weight:550;line-height:1;object-fit:cover;--ls:var(--ls-t)}
+.dp-av{flex:none;width:48px;height:48px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:var(--fs-m);font-weight:550;line-height:1;object-fit:cover;--ls:var(--ls-t)}
 @media (prefers-reduced-motion:reduce){.dp-fade,.dp-tab::before{transition:none}.dp-fade.out{transform:none}.dp-tab.on::after{animation:none;transform:scaleY(1)}}
 /* responsivo v2: 1024 / 768 / 390 */
 @media (max-width:1024px){.dp-wrap{padding:48px;gap:48px !important}.dp-grid{grid-template-columns:200px minmax(0,1fr) !important;column-gap:32px !important;row-gap:24px}.dp-tl{grid-column:1 !important;grid-row:1 / span 2}.dp-pn,.dp-au{grid-column:2 !important}}

@@ -143,6 +143,12 @@ import cases from '../data/cases.json';
     if (track) setTimeout(() => setPage(page, false), 340);
   });
   window.addEventListener('resize', () => { if (track) setPage(page, false); });
+  // o deck do Figma é outro site: com o foco lá dentro, o Esc não chega aqui.
+  // Depois de cada clique no deck, o foco volta pro modal (as setas do próprio Figma seguem funcionando).
+  window.addEventListener('blur', () => {
+    if (!current) return;
+    setTimeout(() => { if (current && document.activeElement?.tagName === 'IFRAME') root.querySelector<HTMLElement>('.cm-back')!.focus({ preventScroll: true }); }, 120);
+  });
   document.addEventListener('keydown', (e) => {
     if (!current) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }

@@ -21,7 +21,7 @@ body{margin:0;background:var(--c-white)}
 /* loading em pixel */
 .hx-load{position:fixed;inset:0;z-index:9999;pointer-events:none;display:block;width:100%;height:100%;image-rendering:pixelated}
 /* som */
-.hx-snd{position:fixed;left:24px;bottom:24px;z-index:9997;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--c-g10);border-radius:2px;background:var(--c-white);color:var(--c-ink);font:450 var(--fs-s)/1 'Inter Variable','Inter',system-ui,sans-serif;cursor:pointer;--ls:0}
+.hx-snd{position:fixed;left:24px;bottom:24px;z-index:9997;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--c-g10);border-radius:var(--r);background:var(--c-white);color:var(--c-ink);font:450 var(--fs-s)/1 'Inter Variable','Inter',system-ui,sans-serif;cursor:pointer;--ls:0}
 .hx-snd svg{width:var(--ic);height:var(--ic)}
 .hx-snd:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
 /* press: resposta no pointer-down, 100ms ease-out; usa a propriedade scale pra não brigar com transform dos módulos */
