@@ -44,7 +44,54 @@ import cases from '../data/cases.json';
   const title = root.querySelector<HTMLElement>('.cm-title')!;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ready = (c?: Case) => !!c && (!!c.embed || (c.pages ?? 0) > 0);
-  let current: string | null = null, opener: HTMLElement | null = null, track: HTMLElement | null = null, page = 0, total = 0, pushed = false, closeT: ReturnType<typeof setTimeout> | undefined;
+  const panel = root.querySelector<HTMLElement>('.cm-panel')!;
+  const bg = root.querySelector<HTMLElement>('.cm-bg')!;
+  let built: string | null = null;
+  let current: string | null = null, opener: HTMLElement | null = null, track: HTMLElement | null = null, page = 0, total = 0, pushed = false;
+
+  // Efeito "gênio": a janela sai de um funil no centro de baixo da tela e volta pra ele ao fechar.
+  // p = 0 aberto, 1 recolhido. Fase A (p 0→.5) curva as laterais em funil; fase B (p .25→1) desliza o
+  // conteúdo pra dentro do funil. O conteúdo encolhe com o topo do funil e o clip-path desenha as curvas.
+  let p = 1, raf = 0, R = { x: 0, y: 0, w: 0, h: 0 };
+  const clamp = (v: number) => Math.max(0, Math.min(1, v));
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
+  const easeInOut = (t: number) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const measure = () => { R = { x: panel.offsetLeft, y: panel.offsetTop, w: panel.offsetWidth, h: panel.offsetHeight }; };
+  function frame(v: number) {
+    bg.style.opacity = String(1 - v);
+    if (v <= 0.0005) { panel.style.clipPath = panel.style.transform = panel.style.opacity = panel.style.willChange = ''; return; }
+    if (reduce) { panel.style.opacity = String(1 - v); return; }
+    const TY = window.innerHeight + 4, TW = Math.min(64, R.w * .1);
+    const a = easeInOut(clamp(v / .5)), b = easeInOut(clamp((v - .25) / .75));
+    const hw = (y: number) => {
+      const u = clamp((y - R.y) / (TY - R.y)), s = u * u * (3 - 2 * u);
+      return lerp(R.w / 2, lerp(R.w / 2, TW / 2, s), a);
+    };
+    const top = lerp(R.y, TY, b), bot = lerp(R.y + R.h, TY, b);
+    const sy = Math.max((bot - top) / R.h, .001), sx = Math.max(hw(top) / (R.w / 2), .001);
+    const L: string[] = [], Rt: string[] = [], N = 28;
+    for (let i = 0; i <= N; i++) {
+      const yl = (i / N) * R.h, half = hw(top + yl * sy) / sx;
+      L.push(`${(R.w / 2 - half).toFixed(1)}px ${yl.toFixed(1)}px`);
+      Rt.unshift(`${(R.w / 2 + half).toFixed(1)}px ${yl.toFixed(1)}px`);
+    }
+    panel.style.willChange = 'transform, clip-path';
+    panel.style.transform = `translateY(${(top - R.y).toFixed(2)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+    panel.style.clipPath = `polygon(${L.concat(Rt).join(',')})`;
+    panel.style.opacity = v > .85 ? String(1 - (v - .85) / .15) : '';
+  }
+  // anima a partir do valor atual: abrir no meio do fechamento inverte sem pulo
+  function run(to: number, dur: number, ease: (t: number) => number, done?: () => void) {
+    cancelAnimationFrame(raf); measure();
+    const from = p, d = Math.max(1, (reduce ? 200 : dur) * Math.abs(to - from)), t0 = performance.now();
+    const step = (now: number) => {
+      const t = clamp((now - t0) / d);
+      p = lerp(from, to, ease(t)); frame(p);
+      if (t < 1) raf = requestAnimationFrame(step); else done?.();
+    };
+    raf = requestAnimationFrame(step);
+  }
 
   const setPage = (i: number, smooth = true) => {
     if (!track) return;
@@ -99,13 +146,14 @@ import cases from '../data/cases.json';
 
   function open(id: string, from: HTMLElement | null, push = true) {
     const c = cases[id]; if (!ready(c)) return false;
-    clearTimeout(closeT);
-    if (current !== id) build(id, c);
+    if (built !== id) { build(id, c); built = id; }
     current = id; opener = from; title.textContent = c.title;
+    const wasHidden = root.hidden;
     root.hidden = false;
+    if (wasHidden) { p = 1; measure(); frame(1); }
+    run(0, 620, easeOut);
     document.documentElement.classList.add('cm-open');
     document.querySelectorAll('header.hd, main').forEach((el) => el.setAttribute('inert', ''));
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('on')));
     root.querySelector<HTMLElement>('.cm-back')!.focus({ preventScroll: true });
     if (push) { history.pushState({ cm: id }, '', `#case-${id}`); pushed = true; }
     return true;
@@ -113,10 +161,9 @@ import cases from '../data/cases.json';
   function hide() {
     if (!current) return;
     current = null;
-    root.classList.remove('on');
-    document.documentElement.classList.remove('cm-open', 'cm-in-frame');
+    document.documentElement.classList.remove('cm-in-frame');
     document.querySelectorAll('header.hd, main').forEach((el) => el.removeAttribute('inert'));
-    closeT = setTimeout(() => { root.hidden = true; body.textContent = ''; track = null; }, reduce ? 200 : 280);
+    run(1, 620, easeInOut, () => { if (current) return; document.documentElement.classList.remove('cm-open'); root.hidden = true; body.textContent = ''; track = null; built = null; });
     opener?.focus({ preventScroll: true });
   }
   // fechar volta no histórico, pra o botão Voltar do navegador e o do modal fazerem a mesma coisa

@@ -1,12 +1,10 @@
 /* modal do case: cobre quase a tela, expande pra tela cheia */
-/* mola com leve bounce (amortecimento 0.72), gerada como curva linear() */
+/* mola com leve bounce (amortecimento 0.72), usada no expandir */
 :root{--cm-spring:linear(0, 0.016, 0.0582, 0.1193, 0.1929, 0.2738, 0.3578, 0.4416, 0.5227, 0.5992, 0.6699, 0.734, 0.7911, 0.8411, 0.8842, 0.9206, 0.9509, 0.9755, 0.9951, 1.0102, 1.0214, 1.0293, 1.0344, 1.0373, 1.0384, 1.038, 1.0366, 1.0344, 1.0316, 1.0286, 1.0253, 1.0221, 1.019, 1.016, 1.0132, 1.0107, 1.0085, 1.0065, 1.0048, 1.0033, 1.0021, 1.0011, 1.0003, 0.9997, 0.9993, 0.9989, 0.9987, 0.9986, 1)}
 .cm{position:fixed;inset:0;z-index:9990;display:flex;font-family:'Inter Variable','Inter',system-ui,sans-serif;color:var(--c-ink)}
 .cm[hidden]{display:none}
-.cm-bg{position:absolute;inset:0;background:rgb(11 13 20 / .6);opacity:0;transition:opacity .28s cubic-bezier(0.23,1,0.32,1)}
-.cm-panel{position:absolute;inset:24px;display:flex;flex-direction:column;background:var(--c-white);border:1px solid var(--c-g10);border-radius:var(--r-lg);overflow:hidden;opacity:0;transform:translateY(48px) scale(.94);transform-origin:50% 100%;transition:opacity .18s ease-in,transform .2s cubic-bezier(0.4,0,1,1),inset .5s var(--cm-spring),border-radius .5s var(--cm-spring)}
-.cm.on .cm-bg{opacity:1}
-.cm.on .cm-panel{opacity:1;transform:none;transition:opacity .2s cubic-bezier(0.23,1,0.32,1),transform .6s var(--cm-spring),inset .5s var(--cm-spring),border-radius .5s var(--cm-spring)}
+.cm-bg{position:absolute;inset:0;background:rgb(11 13 20 / .6);opacity:0}
+.cm-panel{position:absolute;inset:24px;display:flex;flex-direction:column;background:var(--c-white);border:1px solid var(--c-g10);border-radius:var(--r-lg);overflow:hidden;transform-origin:50% 0;transition:inset .5s var(--cm-spring),border-radius .5s var(--cm-spring)}
 .cm.full .cm-panel{inset:0;border-radius:0;border-color:transparent}
 .cm-top{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 12px 0 16px;border-bottom:1px solid var(--c-g10)}
 .cm-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 8px;border:0;border-radius:var(--r);background:none;color:var(--c-ink);font:450 var(--fs-m)/1 'Inter Variable','Inter',system-ui,sans-serif;--ls:var(--ls-m);cursor:pointer;transition:color .2s ease}
@@ -26,7 +24,6 @@
 html.cm-open{overflow:hidden}
 @media (max-width:768px){.cm-panel{inset:8px;border-radius:var(--r-lg)}.cm-exp{display:none}.cm-pg{padding:16px}}
 @media (max-width:480px){.cm-title{display:none}}
-@media (prefers-reduced-motion:reduce){.cm-panel,.cm.on .cm-panel{transform:none;transition:opacity .2s ease}}
 html.cm-in-frame .hx-cur,html.cm-in-frame .hx-lbl{opacity:0 !important}
 .cm-exp .cm-i-min,.cm.full .cm-exp .cm-i-max{display:none}
 .cm.full .cm-exp .cm-i-min{display:block}

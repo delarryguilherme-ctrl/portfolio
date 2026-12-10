@@ -26,7 +26,7 @@ body{margin:0;background:var(--c-white)}
 .ft-meta{font-size:var(--fs-s);font-weight:450;line-height:1;color:var(--c-g20);--ls:0}
 .ft-arw{width:var(--ic);height:var(--ic);margin-left:8px;vertical-align:-2px;transition:transform .25s cubic-bezier(0.23,1,0.32,1),color .2s ease}
 .ft a:hover .ft-arw{color:var(--c-white);transform:translate(2px,-2px)}
-a.ft-up{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;box-sizing:border-box;border-radius:var(--r);background:var(--c-white);color:var(--c-blue);text-decoration:none;font-size:var(--fs-m);font-weight:450;line-height:1;transition:background-color .2s ease;--ls:var(--ls-m)}
+a.ft-up{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;box-sizing:border-box;border-radius:var(--r);background:var(--c-white);color:var(--c-blue);text-decoration:none;font-size:var(--fs-m);font-weight:450;line-height:1;transition:background-color .2s ease;--ls:var(--ls-m)}
 a.ft-up:hover{background:var(--c-white)}
 a.ft-up:focus-visible{outline:2px solid var(--c-white);outline-offset:2px}
 a.ft-up:hover .ft-arw{color:var(--c-blue);transform:translateY(-2px)}
