@@ -18,6 +18,8 @@ import '../styles/home.css';
   const load = document.querySelector<HTMLCanvasElement>('.hx-load')!;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let snd = false;
+  // celular (≤768): sem botão e sem som
+  const phone = window.matchMedia('(max-width: 768px)');
   let ac: AudioContext | undefined;
   let lastBlip = 0;
 
@@ -123,7 +125,7 @@ import '../styles/home.css';
 
   /* 4. sons: gerados no Web Audio, curtos e baixos; liga/desliga fica salvo */
   function blip(kind: 'hover' | 'click') {
-    if (!snd || !ac || ac.state !== 'running') return;
+    if (!snd || phone.matches || !ac || ac.state !== 'running') return;
     const now = ac.currentTime;
     if (kind === 'hover' && lastBlip && now - lastBlip < 0.05) return;
     lastBlip = now;

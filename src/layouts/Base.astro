@@ -6,6 +6,8 @@ const {
   title = 'Guilherme Delarry · Product Designer',
   description = 'Formado em Computação, desenho produtos simples de usar e fáceis de manter. Antes na Controladoria Geral do Estado do RJ, hoje na Itera.',
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/media/og.jpg', Astro.site);
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -17,7 +19,15 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/media/linkedin-banner.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Guilherme Delarry, Product Designer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>

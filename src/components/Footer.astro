@@ -96,7 +96,15 @@ import '../styles/footer.css';
   src.onload = () => {
     prep();
     if (still) draw(t0);
-    else { let last = 0; const step = (now: number) => { if (now - last > 90) { last = now; draw(now); } requestAnimationFrame(step); }; requestAnimationFrame(step); }
+    else {
+      // só anima com o rodapé na tela e a aba visível (poupa bateria)
+      let last = 0, raf = 0, seen = false;
+      const step = (now: number) => { raf = 0; if (now - last > 90) { last = now; draw(now); } if (seen && !document.hidden) raf = requestAnimationFrame(step); };
+      const wake = () => { if (!raf && seen && !document.hidden) raf = requestAnimationFrame(step); };
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }, { rootMargin: '200px 0px' }).observe(root);
+      document.addEventListener('visibilitychange', wake);
+      draw(t0);
+    }
   };
   src.src = '/media/rio.jpg';
   new ResizeObserver(() => { if (src.complete && src.naturalWidth) { prep(); if (still) draw(t0); } }).observe(root);

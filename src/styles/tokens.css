@@ -1,3 +1,6 @@
+/* cores: só estas 7. ink = texto, g50 = texto secundário, g20 = hover em fundo azul, g10 = bordas e divisores, blue = único acento, ok = bolinha "aberto a vagas" */
+:root{--c-ink:#0B0D14;--c-g50:#636878;--c-g20:#CDD0DA;--c-g10:#E6E8EE;--c-white:#FFFFFF;--c-blue:#263CDD;--c-ok:#22C55E}
+
 /* escala de fonte e ícones: desktop / 1024 / 768 / 390 */
 :root{--fs-h1:3.5rem;--fs-h2:2.75rem;--fs-h3:2rem;--fs-l:1.5rem;--fs-m:1.125rem;--fs-s:1rem;--ic:20px}
 @media (max-width:1024px){:root{--fs-h1:3rem;--fs-h2:2.5rem;--fs-h3:1.75rem;--fs-l:1.25rem;--ic:16px}}
