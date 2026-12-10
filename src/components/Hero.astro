@@ -50,7 +50,9 @@ import '../styles/hero.css';
   document.querySelector('.ml-send')?.addEventListener('click', () => {
     const s = (document.querySelector('.ml-in') as HTMLInputElement).value;
     const b = (document.querySelector('.ml-ta') as HTMLTextAreaElement).value;
-    window.open('mailto:delarryguilherme@gmail.com?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b), '_blank');
+    // abre o Gmail da pessoa numa aba nova, já com destinatário, assunto e mensagem
+    const e = encodeURIComponent;
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + e('delarryguilherme@gmail.com') + '&su=' + e(s) + '&body=' + e(b), '_blank', 'noopener');
   });
 </script>
 <script>
