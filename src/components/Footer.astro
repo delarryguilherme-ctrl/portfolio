@@ -26,7 +26,7 @@ import '../styles/footer.css';
   const root = document.querySelector<HTMLElement>('.ft')!;
   const cv = root.querySelector<HTMLCanvasElement>('.ft-bg')!;
   const wrap = root.querySelector<HTMLElement>('.ft-wrap')!;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = () => window.__rm();
   const t0 = performance.now();
   const px = 3;
   let W = 0, H = 0, tk = -1, tb = 0, L: Float32Array | null = null, img: ImageData | null = null;
@@ -76,10 +76,10 @@ import '../styles/footer.css';
     const CW = W * px, ctx = cv.getContext('2d')!;
     if (!img || img.width !== CW) img = ctx.createImageData(CW, H * px);
     const o = img.data;
-    const t = still ? 0 : Math.floor((now - t0) / 90);
+    const t = RM() ? 0 : Math.floor((now - t0) / 90);
     const shx = t % 4, shy = (t >> 2) % 4;
     for (let gy = 0; gy < H; gy++) {
-      const wave = still ? 0 : Math.sin(gy * 0.12 - t * 0.3) * 0.05;
+      const wave = RM() ? 0 : Math.sin(gy * 0.12 - t * 0.3) * 0.05;
       for (let gx = 0; gx < W; gx++) {
         const br = L[gy * W + gx];
         const th = (B[((gy + shy) & 3) * 4 + ((gx + shx) & 3)] + 0.5) / 16;
@@ -95,7 +95,7 @@ import '../styles/footer.css';
   }
   src.onload = () => {
     prep();
-    if (still) draw(t0);
+    if (RM()) draw(t0);
     else {
       // só anima com o rodapé na tela e a aba visível (poupa bateria)
       let last = 0, raf = 0, seen = false;
@@ -107,10 +107,10 @@ import '../styles/footer.css';
     }
   };
   src.src = '/media/rio.jpg';
-  new ResizeObserver(() => { if (src.complete && src.naturalWidth) { prep(); if (still) draw(t0); } }).observe(root);
+  new ResizeObserver(() => { if (src.complete && src.naturalWidth) { prep(); if (RM()) draw(t0); } }).observe(root);
 
   /* rubber band: no fim da página o footer passa um pouco e volta com mola (estilo iOS) */
-  if (!still) {
+  if (!RM()) {
     let over = 0, ty: number | null = null, rb: ReturnType<typeof setTimeout> | undefined;
     const atEnd = () => { const se = document.scrollingElement || document.documentElement; return se.scrollTop + window.innerHeight >= se.scrollHeight - 2; };
     const moving = (tr: string, tf: string) => [cv, wrap].forEach((el) => { el.style.transition = tr; el.style.transform = tf; });
@@ -135,6 +135,6 @@ import '../styles/footer.css';
   });
   root.querySelector('[data-top]')!.addEventListener('click', (e) => {
     e.preventDefault();
-    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.__rm() ? 'auto' : 'smooth' });
   });
 </script>

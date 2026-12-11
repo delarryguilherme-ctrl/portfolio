@@ -33,6 +33,17 @@ const ogImage = new URL('/media/og.jpg', Astro.site);
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- preferências de acessibilidade salvas: aplicadas antes da página aparecer, pra não piscar -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, s = {};
+        try { s = JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) {}
+        if (s.text) d.setAttribute('data-a11y-text', String(s.text));
+        ['contrast', 'links', 'motion', 'cursor'].forEach(function (k) { if (s[k]) d.classList.add('a11y-' + k); });
+        var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        window.__rm = function () { return mq.matches || d.classList.contains('a11y-motion'); };
+      })();
+    </script>
   </head>
   <body>
     <slot />

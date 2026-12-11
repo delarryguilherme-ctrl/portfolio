@@ -60,7 +60,7 @@ import '../styles/hero.css';
   const wrap = document.querySelector<HTMLElement>('.pp-por')!;
   const cv = wrap.querySelector<HTMLCanvasElement>('.pp-cv')!;
   const W = 240;
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = () => window.__rm();
   const t0 = performance.now();
   let p = 0, target = 0, L: Float32Array | null = null, img: ImageData | null = null;
   // no celular o efeito do retrato liga e desliga com toque
@@ -73,13 +73,13 @@ import '../styles/hero.css';
     const px = 2, n = W / px | 0;
     if (!img || img.width !== W) img = ctx.createImageData(W, W);
     const o = img.data, Lm = L!;
-    const tk = still ? 0 : Math.floor((now - t0) / 80);
+    const tk = RM() ? 0 : Math.floor((now - t0) / 80);
     // varredura: entra de cima pra baixo no primeiro segundo, depois a matriz anda devagar
-    const reveal = still ? 1 : Math.min(1, (now - t0) / 1100);
+    const reveal = RM() ? 1 : Math.min(1, (now - t0) / 1100);
     const shx = tk % 4, shy = (tk >> 2) % 4;
     for (let gy = 0; gy < n; gy++) {
       const rowOn = gy / n <= reveal;
-      const wave = still ? 0 : Math.sin(gy * 0.18 - tk * 0.35) * 0.06;
+      const wave = RM() ? 0 : Math.sin(gy * 0.18 - tk * 0.35) * 0.06;
       for (let gx = 0; gx < n; gx++) {
         const x = gx * px, y = gy * px;
         const br = Lm[Math.min(W - 1, y) * W + Math.min(W - 1, x)];
@@ -102,7 +102,7 @@ import '../styles/hero.css';
     const pix = Math.min(1, p / 0.35), asc = p < 0.6 ? 0 : (p - 0.6) / 0.4;
     const chars = ['@', '#', '8', '&', 'o', '*', '!', ';', '.'];
     ctx.font = '500 ' + cs + 'px "Inter Variable", Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const tick = still ? 0 : Math.floor(now / 120);
+    const tick = RM() ? 0 : Math.floor(now / 120);
     for (let y = 0; y < W; y += cs) for (let x = 0; x < W; x += cs) {
       const h = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453, th = h - Math.floor(h);
       if (pix <= th) continue;

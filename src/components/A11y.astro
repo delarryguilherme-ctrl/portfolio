@@ -1,0 +1,88 @@
+---
+// Acessibilidade: widget oficial do VLibras (gov.br) + painel próprio de opções.
+// As opções ficam salvas no navegador (localStorage "a11y") e são aplicadas no <head> do Base.astro antes da página aparecer.
+import '../styles/a11y.css';
+const toggles = [
+  { k: 'contrast', label: 'Alto contraste', hint: 'Textos cinza ficam pretos' },
+  { k: 'links', label: 'Destacar links', hint: 'Contorna em azul tudo o que é clicável' },
+  { k: 'motion', label: 'Reduzir movimento', hint: 'Desliga animações e rolagem suave' },
+  { k: 'cursor', label: 'Cursor padrão', hint: 'Usa a seta do sistema no lugar da bolinha' },
+];
+---
+<div class="ax" data-native-scroll>
+  <button type="button" class="ax-btn" aria-expanded="false" aria-controls="ax-panel" aria-label="Opções de acessibilidade">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8.5l7 2 7-2M12 10.5v4M8.5 21l3.5-6.5 3.5 6.5"/></svg>
+  </button>
+  <div class="ax-panel" id="ax-panel" role="dialog" aria-labelledby="ax-title">
+    <div class="ax-head">
+      <span class="ax-title" id="ax-title">Acessibilidade</span>
+      <button type="button" class="ax-x" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="ax-group" role="group" aria-labelledby="ax-size">
+      <span class="ax-label" id="ax-size">Tamanho do texto</span>
+      <div class="ax-seg">
+        <button type="button" data-text="0" aria-pressed="true" aria-label="Texto normal">A</button>
+        <button type="button" data-text="1" aria-pressed="false" aria-label="Texto grande">A+</button>
+        <button type="button" data-text="2" aria-pressed="false" aria-label="Texto maior">A++</button>
+      </div>
+    </div>
+    <ul class="ax-list">
+      {toggles.map((t) => (
+        <li>
+          <button type="button" class="ax-row" role="switch" aria-checked="false" data-k={t.k}>
+            <span class="ax-txt"><span class="ax-label">{t.label}</span><span class="ax-hint">{t.hint}</span></span>
+            <span class="ax-sw" aria-hidden="true"><i></i></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="ax-reset">Restaurar padrão</button>
+    <p class="ax-note">Tradução em Libras: botão azul do VLibras, na lateral direita.</p>
+  </div>
+</div>
+
+<script>
+  type Prefs = { text?: number; contrast?: boolean; links?: boolean; motion?: boolean; cursor?: boolean };
+  const d = document.documentElement;
+  const root = document.querySelector<HTMLElement>('.ax')!;
+  const btn = root.querySelector<HTMLButtonElement>('.ax-btn')!;
+  const panel = root.querySelector<HTMLElement>('.ax-panel')!;
+  const keys = ['contrast', 'links', 'motion', 'cursor'] as const;
+  let s: Prefs = {};
+  try { s = JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch { /* modo privado */ }
+
+  const apply = () => {
+    if (s.text) d.setAttribute('data-a11y-text', String(s.text)); else d.removeAttribute('data-a11y-text');
+    keys.forEach((k) => d.classList.toggle('a11y-' + k, !!s[k]));
+    root.querySelectorAll<HTMLButtonElement>('[data-text]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.text) === (s.text || 0))));
+    root.querySelectorAll<HTMLButtonElement>('[role="switch"]').forEach((b) => b.setAttribute('aria-checked', String(!!s[b.dataset.k as typeof keys[number]])));
+    try { localStorage.setItem('a11y', JSON.stringify(s)); } catch { /* modo privado */ }
+  };
+  apply();
+
+  const setOpen = (on: boolean, focusBack = true) => {
+    root.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', String(on));
+    if (on) root.querySelector<HTMLElement>('[data-text][aria-pressed="true"]')?.focus({ preventScroll: true });
+    else if (focusBack) btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', () => setOpen(!root.classList.contains('open')));
+  root.querySelector('.ax-x')!.addEventListener('click', () => setOpen(false));
+  root.querySelectorAll<HTMLButtonElement>('[data-text]').forEach((b) => b.addEventListener('click', () => { s.text = Number(b.dataset.text); apply(); }));
+  root.querySelectorAll<HTMLButtonElement>('[role="switch"]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.k as typeof keys[number]; s[k] = !s[k]; apply(); }));
+  root.querySelector('.ax-reset')!.addEventListener('click', () => { s = {}; apply(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('open')) { e.stopPropagation(); setOpen(false); } });
+  document.addEventListener('pointerdown', (e) => { if (root.classList.contains('open') && !root.contains(e.target as Node)) setOpen(false, false); });
+
+  // VLibras: carrega depois da página, pra não atrasar o primeiro desenho
+  const loadVLibras = () => {
+    const sc = document.createElement('script');
+    sc.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+    sc.onload = () => { const w = window as unknown as { VLibras?: { Widget: new (o: object) => unknown } }; w.VLibras && new w.VLibras.Widget({ rootPath: 'https://vlibras.gov.br/app', avatar: 'icaro', position: 'R' }); };
+    document.body.append(sc);
+  };
+  if (document.readyState === 'complete') setTimeout(loadVLibras, 300);
+  else window.addEventListener('load', () => setTimeout(loadVLibras, 300), { once: true });
+</script>

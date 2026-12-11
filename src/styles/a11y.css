@@ -1,0 +1,41 @@
+/* opções de acessibilidade (classes no <html>, ver Base.astro e A11y.astro) */
+html[data-a11y-text="1"]{font-size:112.5%}
+html[data-a11y-text="2"]{font-size:125%}
+html.a11y-contrast{--c-g50:#0B0D14}
+html.a11y-links a:not(.ax a),html.a11y-links a:not(.ax a) span{text-decoration:underline !important;text-decoration-thickness:2px !important;text-underline-offset:4px !important}
+html.a11y-links a:not(.ax a),html.a11y-links button:not(.ax button){outline:2px solid var(--c-blue) !important;outline-offset:2px !important}
+html.a11y-motion *,html.a11y-motion *::before,html.a11y-motion *::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;scroll-behavior:auto !important}
+html.a11y-cursor .hx-cur,html.a11y-cursor .hx-lbl{display:none !important}
+
+/* botão e painel: canto de baixo à direita (o botão de som fica à esquerda, o VLibras no meio da lateral direita) */
+.ax{font-family:'Inter Variable','Inter',system-ui,sans-serif;color:var(--c-ink)}
+.ax-btn{position:fixed;right:24px;bottom:24px;z-index:9997;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--c-g10);border-radius:var(--r);background:var(--c-white);color:var(--c-ink);cursor:pointer;transition:transform .16s cubic-bezier(0.23,1,0.32,1),border-color .2s ease}
+.ax-btn svg{width:20px;height:20px}
+.ax-btn:active{transform:scale(.97)}
+.ax-btn:focus-visible,.ax button:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.ax.open .ax-btn{border-color:var(--c-ink)}
+.ax-panel{position:fixed;right:24px;bottom:80px;z-index:9996;width:340px;max-height:calc(100dvh - 104px);overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:24px;padding:24px;background:var(--c-white);border:1px solid var(--c-g10);border-radius:var(--r-lg);opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transform-origin:100% 100%;transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
+.ax.open .ax-panel{opacity:1;visibility:visible;transform:none;transition:opacity .2s cubic-bezier(0.23,1,0.32,1),transform .2s cubic-bezier(0.23,1,0.32,1),visibility 0s}
+.ax-head{display:flex;align-items:center;justify-content:space-between;margin:-10px -10px -8px 0}
+.ax-title{font-size:var(--fs-m);font-weight:550;line-height:1.3;--ls:var(--ls-t)}
+.ax-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r);background:none;color:var(--c-ink);cursor:pointer}
+.ax-x svg{width:20px;height:20px}
+.ax-group{display:flex;flex-direction:column;gap:12px}
+.ax-label{font-size:var(--fs-s);font-weight:450;line-height:1.3;--ls:0}
+.ax-hint{font-size:.875rem;line-height:1.4;color:var(--c-g50);--ls:0}
+.ax-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ax-seg button{min-height:44px;border:1px solid var(--c-g10);border-radius:var(--r);background:var(--c-white);color:var(--c-ink);font:450 var(--fs-s)/1 'Inter Variable','Inter',system-ui,sans-serif;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.ax-seg button[aria-pressed="true"]{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-white)}
+.ax-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--c-g10)}
+.ax-list li{border-bottom:1px solid var(--c-g10)}
+.ax-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:12px 0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.ax-txt{display:flex;flex-direction:column;gap:4px}
+.ax-sw{flex:none;position:relative;width:36px;height:20px;border-radius:6px;background:var(--c-g20);transition:background-color .2s ease}
+.ax-sw i{position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:4px;background:var(--c-white);transition:transform .2s cubic-bezier(0.23,1,0.32,1)}
+.ax-row[aria-checked="true"] .ax-sw{background:var(--c-blue)}
+.ax-row[aria-checked="true"] .ax-sw i{transform:translateX(16px)}
+.ax-reset{align-self:flex-start;min-height:44px;margin:-12px 0 -12px;padding:0;border:0;background:none;color:var(--c-ink);font:450 var(--fs-s)/1 'Inter Variable','Inter',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ax-note{margin:0;font-size:.875rem;line-height:1.4;color:var(--c-g50);--ls:0}
+html.cm-open .ax{display:none}
+@media (max-width:768px){.ax-btn{right:16px;bottom:16px}.ax-panel{right:16px;left:16px;bottom:72px;width:auto;max-height:calc(100dvh - 88px)}}
+@media (prefers-reduced-motion:reduce){.ax-panel,.ax.open .ax-panel{transform:none}}

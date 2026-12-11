@@ -53,13 +53,13 @@ import '../styles/trabalhos.css';
 
 <script>
   /* capa dos cases: vídeo toca no hover/foco e pausa ao sair */
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = () => window.__rm();
   document.querySelectorAll<HTMLElement>('#trabalhos .row').forEach((row) => {
     const v = row.querySelector<HTMLVideoElement>('video[data-vid]'); if (!v) return;
     v.muted = true;
     let on = false;
     const play = () => {
-      if (reduce) return;
+      if (RM()) return;
       try { v.currentTime = 0; } catch { /* ainda sem metadata */ }
       v.play().catch(() => {});
       on = true; v.classList.add('on');

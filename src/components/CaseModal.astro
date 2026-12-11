@@ -42,7 +42,7 @@ import cases from '../data/cases.json';
   const next = root.querySelector<HTMLButtonElement>('.cm-next')!;
   const exp = root.querySelector<HTMLButtonElement>('.cm-exp')!;
   const title = root.querySelector<HTMLElement>('.cm-title')!;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = () => window.__rm();
   const ready = (c?: Case) => !!c && (!!c.embed || (c.pages ?? 0) > 0);
   const panel = root.querySelector<HTMLElement>('.cm-panel')!;
   const bg = root.querySelector<HTMLElement>('.cm-bg')!;
@@ -61,7 +61,7 @@ import cases from '../data/cases.json';
   function frame(v: number) {
     bg.style.opacity = String(1 - v);
     if (v <= 0.0005) { panel.style.clipPath = panel.style.transform = panel.style.opacity = panel.style.willChange = ''; return; }
-    if (reduce) { panel.style.opacity = String(1 - v); return; }
+    if (RM()) { panel.style.opacity = String(1 - v); return; }
     const TY = window.innerHeight + 4, TW = Math.min(64, R.w * .1);
     const a = easeInOut(clamp(v / .5)), b = easeInOut(clamp((v - .25) / .75));
     const hw = (y: number) => {
@@ -84,7 +84,7 @@ import cases from '../data/cases.json';
   // anima a partir do valor atual: abrir no meio do fechamento inverte sem pulo
   function run(to: number, dur: number, ease: (t: number) => number, done?: () => void) {
     cancelAnimationFrame(raf); measure();
-    const from = p, d = Math.max(1, (reduce ? 200 : dur) * Math.abs(to - from)), t0 = performance.now();
+    const from = p, d = Math.max(1, (RM() ? 200 : dur) * Math.abs(to - from)), t0 = performance.now();
     const step = (now: number) => {
       const t = clamp((now - t0) / d);
       p = lerp(from, to, ease(t)); frame(p);
@@ -96,7 +96,7 @@ import cases from '../data/cases.json';
   const setPage = (i: number, smooth = true) => {
     if (!track) return;
     page = Math.max(0, Math.min(total - 1, i));
-    track.scrollTo({ left: page * track.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    track.scrollTo({ left: page * track.clientWidth, behavior: smooth && !RM() ? 'smooth' : 'auto' });
     paint();
   };
   const paint = () => {

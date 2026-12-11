@@ -78,7 +78,7 @@ import '../styles/sobre.css';
 
 <script>
   const root = document.getElementById('sobre')!;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = () => window.__rm();
   const opts = Array.from(root.querySelectorAll<HTMLButtonElement>('.sv-hseg .so-opt'));
   const panels = Array.from(root.querySelectorAll<HTMLElement>('.so-panel'));
   const fade = root.querySelector<HTMLElement>('.so-fade')!;
@@ -101,7 +101,7 @@ import '../styles/sobre.css';
     const sc = tab.parentElement!; if (sc.scrollWidth <= sc.clientWidth + 1) return;
     const tr = tab.getBoundingClientRect(), sr = sc.getBoundingClientRect();
     const x = tr.left - sr.left + sc.scrollLeft + tr.width / 2 - sc.clientWidth / 2;
-    sc.scrollTo({ left: Math.max(0, x), behavior: reduce ? 'auto' : 'smooth' });
+    sc.scrollTo({ left: Math.max(0, x), behavior: RM() ? 'auto' : 'smooth' });
   }
   opts.forEach((o, i) => o.addEventListener('click', () => { reveal(o); set(i); }));
 
@@ -116,7 +116,7 @@ import '../styles/sobre.css';
   let tCard: HTMLElement | null = null;
   const tiltReset = () => { if (tCard) { const s = tCard.querySelector<HTMLElement>('.so-tilt')!; s.classList.remove('live'); s.style.transform = ''; tCard = null; } };
   tiltBox?.addEventListener('mousemove', (e) => {
-    if (reduce) return;
+    if (RM()) return;
     const card = (e.target as Element).closest<HTMLElement>('.so-card');
     if (card !== tCard) tiltReset();
     if (!card) return;
@@ -182,7 +182,7 @@ import '../styles/sobre.css';
   }
   window.addEventListener('scroll', place, { passive: true });
   window.addEventListener('resize', place);
-  if (reduce) draw(0);
+  if (RM()) draw(0);
   else { let last = 0, fr = 0; const loop = (now: number) => { if (now - last > 120) { last = now; fr = 1 - fr; draw(fr); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   // celular (≤768): 'me formei em Ciência da Computação' abre e fecha a imagem com toque
   {

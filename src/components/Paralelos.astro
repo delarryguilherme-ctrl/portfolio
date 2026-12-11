@@ -58,7 +58,7 @@ import '../styles/paralelos.css';
   /* hover nos projetos: abre a prévia; no Typographust o peso da fonte pulsa */
   const items = document.querySelectorAll<HTMLElement>('.pp-it[data-i]');
   const wg = document.querySelector<HTMLElement>('.pp-wg'), wb = document.querySelector<HTMLElement>('.pp-wb');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = () => window.__rm();
   let t: ReturnType<typeof setTimeout> | undefined, iv: ReturnType<typeof setInterval> | undefined, w = 300;
   const setW = (v: number) => { w = v; if (wg) wg.style.fontWeight = String(v); if (wb) wb.style.width = Math.round((v - 100) / 8) + '%'; };
   const phone = window.matchMedia('(max-width: 768px)');
@@ -66,7 +66,7 @@ import '../styles/paralelos.css';
     if (phone.matches) return; // celular: sem prévia, a linha abre o produto
     clearTimeout(t); clearInterval(iv);
     items.forEach((it) => it.classList.toggle('on', Number(it.dataset.i) === i));
-    if (i === 2 && !reduce) { setW(800); iv = setInterval(() => setW(w === 800 ? 300 : 800), 900); }
+    if (i === 2 && !RM()) { setW(800); iv = setInterval(() => setW(w === 800 ? 300 : 800), 900); }
   };
   const out = () => { clearTimeout(t); t = setTimeout(() => { clearInterval(iv); items.forEach((it) => it.classList.remove('on')); setW(300); }, 120); };
   items.forEach((it) => {
