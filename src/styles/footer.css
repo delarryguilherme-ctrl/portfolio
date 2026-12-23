@@ -9,7 +9,8 @@ body{margin:0;background:var(--c-white)}
 .ft-h{margin:0;font-size:var(--fs-h1);font-weight:550;line-height:1.3;color:var(--c-white);--ls:var(--ls-h1)}
 .ft .ft-mrow.al-rise{display:inline-flex;align-items:center;gap:16px;border:0;padding:0;background:transparent;cursor:pointer;font-family:inherit;text-align:left;color:var(--c-white)}
 .ft-mrow:focus-visible{outline:2px solid var(--c-white);outline-offset:4px}
-.ft-cpi{flex:none;width:var(--ic);height:var(--ic);color:var(--c-white);transition:color .2s ease,transform .12s ease-out}
+/* exceção à escala --ic: acompanha o e-mail (44px no texto de 56px) */
+.ft-cpi{flex:none;width:calc(44em / 56);height:calc(44em / 56);color:var(--c-white);transition:color .2s ease,transform .12s ease-out}
 .ft-mrow:hover .ft-cpi{color:var(--c-white)}
 @media all{.ft-cpi{opacity:0;transform:translateX(-6px);transition:opacity .2s cubic-bezier(0.23,1,0.32,1),transform .2s cubic-bezier(0.23,1,0.32,1),color .2s ease}.ft-mrow:hover .ft-cpi,.ft-mrow:focus-visible .ft-cpi{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ft-cpi{transform:none !important}}
