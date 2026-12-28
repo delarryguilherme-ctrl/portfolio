@@ -28,7 +28,11 @@ body{margin:0;background:var(--c-white)}
 .ft-arw{width:var(--ic);height:var(--ic);margin-left:8px;vertical-align:-2px;transition:transform .25s cubic-bezier(0.23,1,0.32,1),color .2s ease}
 .ft a:hover .ft-arw{color:var(--c-white);transform:translate(2px,-2px)}
 a.ft-up{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;box-sizing:border-box;border-radius:var(--r);background:var(--c-white);color:var(--c-blue);text-decoration:none;font-size:var(--fs-m);font-weight:450;line-height:1;transition:background-color .2s ease;--ls:var(--ls-m)}
-a.ft-up:hover{background:var(--c-white)}
+/* mesmo hover das pills do hero: texto sobe (.rise) e o fundo muda */
+a.ft-up:hover{background:var(--c-g20)}
+/* 1.3 pra máscara não cortar o "p" de "topo" */
+a.ft-up .rise{line-height:1.3}
+a.ft-up:hover .rise span,a.ft-up:focus-visible .rise span{transform:translateY(-100%)}
 a.ft-up:focus-visible{outline:2px solid var(--c-white);outline-offset:2px}
 a.ft-up:hover .ft-arw{color:var(--c-blue);transform:translateY(-2px)}
 .ft-sign{display:inline-flex;align-items:center;gap:16px}
@@ -39,7 +43,7 @@ a.ft-up:hover .ft-arw{color:var(--c-blue);transform:translateY(-2px)}
 .ft .al-rise:hover .clip>span,.ft .al-rise:focus-visible .clip>span{transform:translateY(-100%)}
 .ft .hit{position:relative}
 .ft .hit::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
-@media (prefers-reduced-motion:reduce){.ft .al-rise .clip>span,.ft-arw{transition:none}.ft .al-rise:hover .clip>span,.ft .al-rise:focus-visible .clip>span{transform:none;color:var(--c-white)}}
+@media (prefers-reduced-motion:reduce){.ft .al-rise .clip>span,.ft-arw{transition:none}a.ft-up:hover .rise span,a.ft-up:focus-visible .rise span{transform:none}.ft .al-rise:hover .clip>span,.ft .al-rise:focus-visible .clip>span{transform:none;color:var(--c-white)}}
 /* responsivo v2: 1024 / 768 / 390 */
 @media (max-width:1024px){.ft-wrap{padding:48px;gap:48px}.ft-top{display:block}.ft-mail{font-size:min(var(--fs-h1),5.2vw);--ls:var(--ls-h1)}}
 @media (max-width:768px){.ft{min-height:600px}.ft-wrap{padding:48px 24px;gap:48px}.ft .ft-mrow.al-rise{gap:8px}.ft-mail{font-size:min(var(--fs-h3),4.8vw);--ls:var(--ls-t)}.ft-links{gap:32px}.ft-bot{flex-wrap:wrap;gap:24px}}
